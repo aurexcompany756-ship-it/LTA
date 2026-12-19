@@ -1,6 +1,6 @@
 --- a/Unity_LTA/Batch31/Assets/AUREX/Characters/AurexCharacterDetailBuilder.cs
 +++ b/Unity_LTA/Batch31/Assets/AUREX/Characters/AurexCharacterDetailBuilder.cs
-@@ -1,8 +1,13 @@
+@@ -1,7 +1,10 @@
              AurexCharacterDamageResponseDriver damageResponse = GetComponent<AurexCharacterDamageResponseDriver>();
              if (damageResponse == null) damageResponse = gameObject.AddComponent<AurexCharacterDamageResponseDriver>();
              damageResponse.Initialize(characterAnimator, injuryMobility, balance, conditionResponse);
