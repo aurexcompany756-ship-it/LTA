@@ -1,0 +1,36 @@
+{
+  "project": "LTA — Legends Through Adventures",
+  "release": "Character Recovery Extension Batch 32R",
+  "release_type": "source overlay only; not a full game archive",
+  "archive": {
+    "filename": "LTA_Character_Batch32R_Recovery_Overlay.zip",
+    "bytes": 21599,
+    "entries": 19,
+    "sha256": "7bbcc4a16c041cb642259953c53925fcc53b09b068dd2c265536ea5c3446eaf5",
+    "zip_integrity": "PASS"
+  },
+  "verified_parent": {
+    "repository": "aurexcompany756-ship-it/LTA",
+    "branch": "unity-lta-batch31-character-detail",
+    "commit": "0842edbe18cef0b228d1efe106c376f47e3d8076"
+  },
+  "recovery_branch": "unity-lta-batch32r-character-interaction",
+  "features": [
+    "target-aware head look",
+    "greeting, nod, deny, pointing, phone, shrug, celebrate and apology gestures",
+    "movement-aware torso posture and tension response",
+    "bounded two-bone arm reach for moving targets and fixed points",
+    "shared character interaction API for doors, shops, phones and interior props"
+  ],
+  "validation": {
+    "python_source_tests": "9 passed",
+    "csharp_delimiter_checks": "4/4 passed",
+    "preprocessor_balance": "4/4 passed",
+    "patch_syntax": "git apply --numstat passed",
+    "unity_compile": "not run",
+    "play_mode": "not run",
+    "android_apk": "not built",
+    "device_test": "not run"
+  },
+  "continuity_warning": "Batches 32–36 previously referenced in chat were not found in the current workspace or inspected GitHub branches. This recovery overlay does not claim to reconstruct them."
+}
