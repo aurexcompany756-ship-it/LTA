@@ -159,6 +159,7 @@ namespace AUREX.Engine
             if (balance == null) balance = gameObject.AddComponent<AurexCharacterBalanceDriver>();
             balance.Initialize(upperBody, transform);
             impactResponse.SetBalanceDriver(balance);
+            loadout.SetBalanceDriver(balance);
 
             AurexCharacterMotionStateRouter motionRouter = GetComponent<AurexCharacterMotionStateRouter>();
             if (motionRouter == null) motionRouter = gameObject.AddComponent<AurexCharacterMotionStateRouter>();
