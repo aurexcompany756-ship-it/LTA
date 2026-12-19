@@ -117,7 +117,7 @@ namespace AUREX.Engine
             nextStepAt = Time.time + 0.045f;
             Vector3 footPosition = GetFootPosition(isLeftFoot);
             RaycastHit hit;
-            Vector3 origin = footPosition + Vector3.up * rayStartHeight;
+            Vector3 origin = footPosition + Vector3.up * (rayStartHeight + footSurfaceOffset);
             AurexCharacterFootstepSurface surface = AurexCharacterFootstepSurface.Default;
             AurexCharacterFootstepProfile profile = null;
 
@@ -200,7 +200,7 @@ namespace AUREX.Engine
                 AurexCharacterFootstepProfile profile = profiles[i];
                 if (profile == null) continue;
                 if (profile.physicMaterial != null && profile.physicMaterial == material) return profile;
-                if (!string.IsNullOrEmpty(profile.fallbackTag) && ground.CompareTag(profile.fallbackTag)) return profile;
+                if (!string.IsNullOrEmpty(profile.fallbackTag) && string.Equals(ground.tag, profile.fallbackTag, StringComparison.Ordinal)) return profile;
             }
             return FindProfile(AurexCharacterFootstepSurface.Default);
         }
