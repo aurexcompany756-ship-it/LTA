@@ -22,6 +22,8 @@ namespace AUREX.Engine
         private AurexCharacterImpactResponseDriver impactResponse;
         private AurexCharacterEyeFocusDriver eyeFocus;
         private AurexCharacterSpeechVisemeDriver speechVisemes;
+        private AurexCharacterInjuryMobilityDriver injuryMobility;
+        private AurexCharacterDamageResponseDriver damageResponse;
 
         private Vector3 externalVelocity;
         private float externalVerticalSpeed;
@@ -36,13 +38,18 @@ namespace AUREX.Engine
 
         public bool HasExternalMovementState => hasExternalMovement;
         public Vector3 CurrentVelocity { get; private set; }
+        public float CurrentMovementFactor => injuryMobility != null ? injuryMobility.MovementFactor : 1f;
+        public float CurrentSprintFactor => injuryMobility != null ? injuryMobility.SprintFactor : 1f;
+        public float CurrentGripFactor => injuryMobility != null ? injuryMobility.GripFactor : 1f;
+        public float CurrentAimFactor => injuryMobility != null ? injuryMobility.AimFactor : 1f;
 
         public void Initialize(Animator animator, CharacterController controller, AurexPlayerMotor motor,
             AurexCharacterAnimationSignalBridge animationBridge, AurexCharacterFootstepDriver footstepDriver,
             AurexCharacterBalanceDriver balanceDriver, AurexCharacterPresenceDriver presenceDriver,
             AurexCharacterHandPoseDriver handDriver, AurexCharacterConditionResponseDriver conditionDriver,
             AurexCharacterImpactResponseDriver impactDriver, AurexCharacterEyeFocusDriver eyeDriver,
-            AurexCharacterSpeechVisemeDriver speechDriver)
+            AurexCharacterSpeechVisemeDriver speechDriver, AurexCharacterInjuryMobilityDriver injuryDriver,
+            AurexCharacterDamageResponseDriver damageDriver)
         {
             playerMotor = motor;
             characterController = controller;
@@ -55,6 +62,8 @@ namespace AUREX.Engine
             impactResponse = impactDriver != null ? impactDriver : GetComponent<AurexCharacterImpactResponseDriver>();
             eyeFocus = eyeDriver != null ? eyeDriver : GetComponent<AurexCharacterEyeFocusDriver>();
             speechVisemes = speechDriver != null ? speechDriver : GetComponent<AurexCharacterSpeechVisemeDriver>();
+            injuryMobility = injuryDriver != null ? injuryDriver : GetComponent<AurexCharacterInjuryMobilityDriver>();
+            damageResponse = damageDriver != null ? damageDriver : GetComponent<AurexCharacterDamageResponseDriver>();
             previousPosition = transform.position;
         }
 
@@ -173,6 +182,36 @@ namespace AUREX.Engine
         public bool ReportLanding(float verticalImpactSpeed)
         {
             return impactResponse != null && impactResponse.ReportLanding(verticalImpactSpeed);
+        }
+
+        public void SetInjury(AurexCharacterInjuryZone zone, float severity01)
+        {
+            if (injuryMobility != null) injuryMobility.SetInjury(zone, severity01);
+        }
+
+        public void AddInjury(AurexCharacterInjuryZone zone, float amount01)
+        {
+            if (injuryMobility != null) injuryMobility.AddInjury(zone, amount01);
+        }
+
+        public void HealInjury(AurexCharacterInjuryZone zone, float amount01)
+        {
+            if (injuryMobility != null) injuryMobility.Heal(zone, amount01);
+        }
+
+        public void SetRestingForInjuryRecovery(bool resting)
+        {
+            if (injuryMobility != null) injuryMobility.SetResting(resting);
+        }
+
+        public bool ApplyDamage(AurexCharacterInjuryZone zone, Vector3 worldImpulse, float severity01)
+        {
+            return damageResponse != null && damageResponse.ApplyHit(zone, worldImpulse, severity01);
+        }
+
+        public bool ApplyDamageAtPoint(Vector3 worldPoint, Vector3 worldImpulse, float severity01)
+        {
+            return damageResponse != null && damageResponse.ApplyHitAtPoint(worldPoint, worldImpulse, severity01);
         }
 
         private void Update()
