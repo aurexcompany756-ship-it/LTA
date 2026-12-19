@@ -17,7 +17,7 @@ namespace AUREX.Engine
         private sealed class ClothBone
         {
             public Transform transform;
-            public Vector3 restEuler;
+            public Quaternion restRotation;
             public Vector3 angle;
             public Vector3 angularVelocity;
             public float weight = 1f;
@@ -56,7 +56,7 @@ namespace AUREX.Engine
                 bones.Add(new ClothBone
                 {
                     transform = bone,
-                    restEuler = bone.localEulerAngles,
+                    restRotation = bone.localRotation,
                     weight = Mathf.Lerp(0.8f, 1.15f, (i % 4) / 3f)
                 });
             }
@@ -90,9 +90,9 @@ namespace AUREX.Engine
                 if (bone.transform == null) continue;
 
                 Vector3 target = new Vector3(
-                    Mathf.Clamp(-localVelocity.z * 0.52f + localWind.z * windSwing, -maximumAngle, maximumAngle),
+                    Mathf.Clamp(-localVelocity.z * movementSwing * 0.052f + localWind.z * windSwing, -maximumAngle, maximumAngle),
                     Mathf.Clamp(localWind.x * windSwing * 0.25f, -maximumAngle * 0.3f, maximumAngle * 0.3f),
-                    Mathf.Clamp(-localVelocity.x * 0.72f + localWind.x * windSwing, -maximumAngle, maximumAngle));
+                    Mathf.Clamp(-localVelocity.x * movementSwing * 0.072f + localWind.x * windSwing, -maximumAngle, maximumAngle));
                 target *= dampingScale * bone.weight;
                 float spring = springStrength * (swimming ? 0.65f : 1f);
                 Vector3 acceleration = (target - bone.angle) * spring - bone.angularVelocity * springDamping;
@@ -102,9 +102,7 @@ namespace AUREX.Engine
                 bone.angle.y = Mathf.Clamp(bone.angle.y, -maximumAngle, maximumAngle);
                 bone.angle.z = Mathf.Clamp(bone.angle.z, -maximumAngle, maximumAngle);
 
-                Quaternion rest = Quaternion.Euler(bone.restEuler);
-                Quaternion offset = Quaternion.Euler(bone.angle);
-                bone.transform.localRotation = rest * offset;
+                bone.transform.localRotation = bone.restRotation * Quaternion.Euler(bone.angle);
             }
         }
 
@@ -132,7 +130,7 @@ namespace AUREX.Engine
             for (int i = 0; i < bones.Count; i++)
             {
                 if (bones[i].transform != null)
-                    bones[i].transform.localRotation = Quaternion.Euler(bones[i].restEuler);
+                    bones[i].transform.localRotation = bones[i].restRotation;
                 bones[i].angle = Vector3.zero;
                 bones[i].angularVelocity = Vector3.zero;
             }
