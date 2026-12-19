@@ -14,13 +14,26 @@
     "all character systems from Batch32R, Batch33 and Batch34 retained"
   ],
   "verification": {
-    "python_tests": "31 passed locally",
-    "csharp_structural_check": "11 source files checked locally",
-    "unity_meta": "11 unique GUIDs",
+    "python_tests": "31 passed",
+    "csharp_structural_check": "11 source files passed delimiter check",
+    "unity_meta": "11 valid files with unique GUIDs",
+    "builder_patch_parse": "git apply --numstat passed",
+    "zip_integrity": "PASS",
+    "sha256": "verified",
+    "recovery_copy": "byte-identical local backup verified",
     "unity_compile": "not run",
     "play_mode": "not run",
     "android_apk": "not built",
     "device_test": "not run"
   },
-  "recovery_warning": "Full Unity project archive, world scenes, imported assets and character item prefabs are not included."
+  "recovery_warning": "Full Unity project archive, world scenes, imported assets and character item prefabs are not included.",
+  "overlay_archive": {
+    "filename": "LTA_Character_Batch32R_Batch35_Unified_Source_Overlay.zip",
+    "bytes": 58471,
+    "entries": 54,
+    "sha256": "c06730d9fb2c83bdb72a56173eb901595b153d5de53dbb3045bee65a2aac4bd6",
+    "checksum_sidecar": "Unity_LTA/Batch35/LTA_Character_Batch32R_Batch35_Unified_Source_Overlay.zip.sha256",
+    "archive_binary_hosted_in_repo": false,
+    "reproducible_from_branch_sources": true
+  }
 }
