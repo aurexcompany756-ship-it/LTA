@@ -1,0 +1,63 @@
+{
+  "project": "LTA — Legends Through Adventures",
+  "release": "Batch32R through Batch36 cumulative character source",
+  "release_type": "source overlay only; not full Unity project or APK",
+  "unity_target": "6000.7.0f1",
+  "repository": "aurexcompany756-ship-it/LTA",
+  "branch": "unity-lta-batch36-character-feel",
+  "parent_branch": "unity-lta-batch35-loadout-system",
+  "base_character_branch": "unity-lta-batch31-character-detail",
+  "archive": {
+    "filename": "LTA_Character_Batch32R_Batch36_Unified_Source_Overlay.zip",
+    "bytes": 73741,
+    "entries": 67,
+    "sha256": "42b196367dc0a1c74a032ef445090314ffb65731932fe6180c8d9230ce193307",
+    "zip_integrity": "PASS",
+    "archive_binary_hosted_in_repo": false
+  },
+  "counts": {
+    "csharp": 15,
+    "unity_meta": 15,
+    "python_tests": 43,
+    "integration_patches": 5
+  },
+  "systems": [
+    "character presence, social gestures, target look and interaction reach",
+    "face expressions, automatic blink, hair motion, hair grooming motion",
+    "appearance and body customization with JSON persistence",
+    "equipment sockets, Humanoid foot IK, six-slot loadout and two-hand support grip",
+    "procedural hand poses and loadout pose reapplication after saved restore",
+    "cloth secondary spring motion",
+    "wetness, dirt and snow material-property response",
+    "condition director connecting stamina, health, stress, breath and expression"
+  ],
+  "source_files": [
+    "Unity_LTA/Batch31/Assets/AUREX/Characters/AurexCharacterDetailBuilder.cs",
+    "Unity_LTA/Batch32R/Assets/AUREX/Characters/AurexCharacterPresenceDriver.cs",
+    "Unity_LTA/Batch32R/Assets/AUREX/Characters/AurexCharacterReachDriver.cs",
+    "Unity_LTA/Batch32R/Assets/AUREX/Characters/AurexCharacterReachMath.cs",
+    "Unity_LTA/Batch32R/Assets/AUREX/Characters/AurexCharacterInteractionBridge.cs",
+    "Unity_LTA/Batch33/Assets/AUREX/Characters/AurexCharacterFacialExpressionDriver.cs",
+    "Unity_LTA/Batch33/Assets/AUREX/Characters/AurexCharacterHairMotionDriver.cs",
+    "Unity_LTA/Batch33/Assets/AUREX/Characters/AurexCharacterCustomizationDriver.cs",
+    "Unity_LTA/Batch33/Assets/AUREX/Characters/AurexCharacterAnimationSignalBridge.cs",
+    "Unity_LTA/Batch34/Assets/AUREX/Characters/AurexCharacterEquipmentSocketDriver.cs",
+    "Unity_LTA/Batch34/Assets/AUREX/Characters/AurexCharacterFootContactDriver.cs",
+    "Unity_LTA/Batch35/Assets/AUREX/Characters/AurexCharacterLoadoutDriver.cs",
+    "Unity_LTA/Batch36/Assets/AUREX/Characters/AurexCharacterHandPoseDriver.cs",
+    "Unity_LTA/Batch36/Assets/AUREX/Characters/AurexCharacterClothMotionDriver.cs",
+    "Unity_LTA/Batch36/Assets/AUREX/Characters/AurexCharacterSurfaceResponseDriver.cs",
+    "Unity_LTA/Batch36/Assets/AUREX/Characters/AurexCharacterConditionResponseDriver.cs"
+  ],
+  "verification": {
+    "python_tests": "43 passed",
+    "csharp_structural_check": "15 files passed delimiter and preprocessor checks",
+    "unity_meta": "15 unique GUIDs",
+    "patches": "5 parsed with git apply --numstat",
+    "unity_compile": "not run",
+    "play_mode": "not run",
+    "android_apk": "not built",
+    "device_test": "not run"
+  },
+  "recovery_warning": "The source extension does not include missing full Unity archive, environment scenes, production character model, final shader assets or audio."
+}
