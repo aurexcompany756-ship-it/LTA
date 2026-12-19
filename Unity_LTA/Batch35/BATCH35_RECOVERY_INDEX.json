@@ -1,0 +1,26 @@
+{
+  "project": "LTA — Legends Through Adventures",
+  "release": "Cumulative Character Source Overlay — Batch32R + Batch33 + Batch34 + Batch35",
+  "branch": "unity-lta-batch35-loadout-system",
+  "parent_branch": "unity-lta-batch34-character-actions",
+  "base_character_branch": "unity-lta-batch31-character-detail",
+  "source_scope": "character source overlay only; not a full Unity project",
+  "new_source": "Unity_LTA/Batch35/Assets/AUREX/Characters/AurexCharacterLoadoutDriver.cs",
+  "integrated_builder": "Unity_LTA/Batch31/Assets/AUREX/Characters/AurexCharacterDetailBuilder.cs",
+  "features": [
+    "six loadout slots using stable item IDs",
+    "equip, unequip, slot swapping and JSON PlayerPrefs persistence",
+    "two-handed item support grip driven by existing arm reach component",
+    "all character systems from Batch32R, Batch33 and Batch34 retained"
+  ],
+  "verification": {
+    "python_tests": "31 passed locally",
+    "csharp_structural_check": "11 source files checked locally",
+    "unity_meta": "11 unique GUIDs",
+    "unity_compile": "not run",
+    "play_mode": "not run",
+    "android_apk": "not built",
+    "device_test": "not run"
+  },
+  "recovery_warning": "Full Unity project archive, world scenes, imported assets and character item prefabs are not included."
+}
