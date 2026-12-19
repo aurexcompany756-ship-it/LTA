@@ -1,0 +1,56 @@
+{
+  "project": "LTA — Legends Through Adventures",
+  "release": "Cumulative Character Source Overlay — Batch32R + Batch33 + Batch34 + Batch35 + Batch36",
+  "release_type": "source overlay only; not a full Unity project or APK",
+  "branch": "unity-lta-batch36-character-feel",
+  "base_character_branch": "unity-lta-batch31-character-detail",
+  "parent_branch": "unity-lta-batch35-loadout-system",
+  "unity_target": "6000.7.0f1",
+  "platform_priority": [
+    "Android",
+    "Windows"
+  ],
+  "archive": {
+    "filename": "LTA_Character_Batch32R_Batch36_Unified_Source_Overlay.zip",
+    "bytes": 73741,
+    "entries": 67,
+    "sha256": "3d9a9213ef017ad31da8ab1cc7b6c25ba6ae8d2eba63af122f5c0b25f669fa52",
+    "checksum_sidecar": "LTA_Character_Batch32R_Batch36_Unified_Source_Overlay.zip.sha256",
+    "zip_integrity": "PASS",
+    "local_recovery_copy": "/mnt/data/recovery/LTA_Character_Batch32R_Batch36_Unified_Source_Overlay.zip",
+    "recovery_copy_is_byte_identical": true,
+    "binary_hosted_in_repository": false,
+    "source_and_manifest_preserved_in_branch": true
+  },
+  "source_inventory": {
+    "csharp_files": 15,
+    "unity_meta_files": 15,
+    "unique_meta_guids": 15,
+    "python_tests": 43,
+    "integration_patches": 5
+  },
+  "batch36_features": [
+    "procedural finger poses: relaxed, open, fist, grip, point, pinch, phone and support",
+    "loadout-to-hand pose updates and saved-loadout pose reapplication",
+    "two-hand support grip and support-hand reset on unequip",
+    "spring secondary motion for cloth hems, straps and cape bones",
+    "wetness, dirt and snow shader response through MaterialPropertyBlock",
+    "condition director linking stamina, health, stress and breath to face and posture",
+    "environment input bridge to hair, cloth and surface response",
+    "hand-triggered grooming motion for hair strands"
+  ],
+  "verification": {
+    "python_tests": "43 passed",
+    "csharp_structural_check": "15 source files passed delimiter and preprocessor balance checks",
+    "unity_meta": "15 unique GUIDs",
+    "patch_parse": "all 5 root patches passed git apply --numstat",
+    "zip_integrity": "PASS",
+    "sha256": "verified",
+    "recovery_copy": "byte-identical",
+    "unity_compile": "not run",
+    "play_mode": "not run",
+    "android_apk": "not built",
+    "device_test": "not run"
+  },
+  "recovery_warning": "Full Unity project archive, scenes, world assets, production character model, final shaders and audio are not included. Runtime validation in Unity is still required."
+}
