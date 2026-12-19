@@ -1,0 +1,15 @@
+--- a/Unity_LTA/Batch31/Assets/AUREX/Characters/AurexCharacterDetailBuilder.cs
++++ b/Unity_LTA/Batch31/Assets/AUREX/Characters/AurexCharacterDetailBuilder.cs
+@@ -1,8 +1,13 @@
+             AurexCharacterDamageResponseDriver damageResponse = GetComponent<AurexCharacterDamageResponseDriver>();
+             if (damageResponse == null) damageResponse = gameObject.AddComponent<AurexCharacterDamageResponseDriver>();
+             damageResponse.Initialize(characterAnimator, injuryMobility, balance, conditionResponse);
++
++            AurexCharacterInjuryLocomotionDriver injuryLocomotion = GetComponent<AurexCharacterInjuryLocomotionDriver>();
++            if (injuryLocomotion == null) injuryLocomotion = gameObject.AddComponent<AurexCharacterInjuryLocomotionDriver>();
++            injuryLocomotion.Initialize(injuryMobility, transform, upperBody, lowerArms);
+ 
+             motionRouter.Initialize(characterAnimator, GetComponent<CharacterController>(), motor,
+                 animationSignals, footsteps, balance, presence, handPose, conditionResponse,
+-                impactResponse, eyeFocus, speechVisemes, injuryMobility, damageResponse);
++                impactResponse, eyeFocus, speechVisemes, injuryMobility, damageResponse, injuryLocomotion);
