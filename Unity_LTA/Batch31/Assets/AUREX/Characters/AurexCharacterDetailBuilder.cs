@@ -154,14 +154,7 @@ namespace AUREX.Engine
             if (speechVisemes == null) speechVisemes = gameObject.AddComponent<AurexCharacterSpeechVisemeDriver>();
             speechVisemes.Initialize(head, GetComponentsInChildren<SkinnedMeshRenderer>(true));
 
-            // Batch 38: coordinated eye focus and speech visemes.
-            AurexCharacterEyeFocusDriver eyeFocus = GetComponent<AurexCharacterEyeFocusDriver>();
-            if (eyeFocus == null) eyeFocus = gameObject.AddComponent<AurexCharacterEyeFocusDriver>();
-            eyeFocus.Initialize(head, presence);
 
-            AurexCharacterSpeechVisemeDriver speechVisemes = GetComponent<AurexCharacterSpeechVisemeDriver>();
-            if (speechVisemes == null) speechVisemes = gameObject.AddComponent<AurexCharacterSpeechVisemeDriver>();
-            speechVisemes.Initialize(head, GetComponentsInChildren<SkinnedMeshRenderer>(true));
 
 
         }
