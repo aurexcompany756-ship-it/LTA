@@ -31,8 +31,8 @@ def test_eye_focus_driver_restores_rig_pose_when_disabled():
 
 def test_speech_driver_provides_phoneme_viseme_and_amplitude_apis():
     source = read("AurexCharacterSpeechVisemeDriver.cs")
-    for token in ["Neutral, A, E, I, O, U, M, F, L", "SetViseme(",
-                  "SetVisemeWeights(", "SetSpeechAmplitude(", "SetTalking(", "SetSilence("]:
+    for token in ["Neutral, A, E, I, O, U, M, F, L", "SetViseme(", "SetViseme(string phonemeName",
+                  "SetVisemeWeights(", "SetSpeechAmplitude(", "SetTalking(", "SetSilence(", "Enum.TryParse"]:
         assert token in source
 
 
@@ -53,7 +53,9 @@ def test_speech_driver_smooths_shapes_and_normalizes_alias_names():
 def test_speech_driver_has_composable_simple_rig_lower_lip_fallback():
     source = read("AurexCharacterSpeechVisemeDriver.cs")
     for token in ["Rig_Lower_Lip", "appliedPositionOffset", "appliedScaleMultiplier",
-                  "appliedRotationOffset", "DivideScale", "Quaternion.Inverse"]:
+                  "appliedRotationOffset", "DivideScale", "Quaternion.Inverse",
+                  "GetFallbackOpeningFactor", "AurexCharacterViseme.M: return 0f",
+                  "AurexCharacterViseme.F: return 0.12f"]:
         assert token in source
 
 
