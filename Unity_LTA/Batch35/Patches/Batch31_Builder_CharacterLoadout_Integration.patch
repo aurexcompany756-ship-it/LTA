@@ -1,0 +1,12 @@
+--- a/Unity_LTA/Batch31/Assets/AUREX/Characters/AurexCharacterDetailBuilder.cs
++++ b/Unity_LTA/Batch31/Assets/AUREX/Characters/AurexCharacterDetailBuilder.cs
+@@ -121,4 +121,9 @@
+                 if (footContact == null) footContact = characterAnimator.gameObject.AddComponent<AurexCharacterFootContactDriver>();
+                 footContact.Initialize(characterAnimator);
+             }
++
++            // Batch 35: persistent item loadout and optional two-hand support grip.
++            AurexCharacterLoadoutDriver loadout = GetComponent<AurexCharacterLoadoutDriver>();
++            if (loadout == null) loadout = gameObject.AddComponent<AurexCharacterLoadoutDriver>();
++            loadout.Initialize(equipment, reach);
+         }
