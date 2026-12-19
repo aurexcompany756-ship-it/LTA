@@ -112,6 +112,11 @@ namespace AUREX.Engine
                 if (footContact == null) footContact = characterAnimator.gameObject.AddComponent<AurexCharacterFootContactDriver>();
                 footContact.Initialize(characterAnimator);
             }
+
+            // Batch 35: persistent item loadout and optional two-hand support grip.
+            AurexCharacterLoadoutDriver loadout = GetComponent<AurexCharacterLoadoutDriver>();
+            if (loadout == null) loadout = gameObject.AddComponent<AurexCharacterLoadoutDriver>();
+            loadout.Initialize(equipment, reach);
         }
 
         public void SetWeaponGrip(bool equipped, bool aiming)
