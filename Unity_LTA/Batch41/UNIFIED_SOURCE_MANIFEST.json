@@ -1,0 +1,83 @@
+{
+  "project": "LTA — Legends Through Adventures",
+  "release": "Cumulative Character Source Overlay — Batch32R + Batch33 + Batch34 + Batch35 + Batch36 + Batch37 + Batch38 + Batch39 + Batch40 + Batch41",
+  "release_type": "source overlay only; not a complete Unity project and not an APK",
+  "unity_target": "6000.7.0f1",
+  "repository": "aurexcompany756-ship-it/LTA",
+  "branch": "unity-lta-batch41-injury-locomotion",
+  "parent_branch": "unity-lta-batch40-injury-response",
+  "base_character_branch": "unity-lta-batch31-character-detail",
+  "archive": {
+    "filename": "LTA_Character_Batch32R_Batch41_Unified_Source_Overlay.zip",
+    "bytes": 119614,
+    "entries": 105,
+    "sha256": "f89a78d34d4d32d901ea89a44fee7584f7adf057c5de5cb4841e7d455b4d3dad",
+    "checksum_sidecar": "Unity_LTA/Batch41/LTA_Character_Batch32R_Batch41_Unified_Source_Overlay.zip.sha256",
+    "zip_integrity": "PASS",
+    "binary_hosted_in_repo": false,
+    "source_and_recovery_metadata_preserved_in_branch": true,
+    "local_recovery_copy_byte_identical": true
+  },
+  "counts": {
+    "csharp": 24,
+    "unity_meta": 24,
+    "python_tests": 95,
+    "integration_patches": 10,
+    "zip_entries": 105
+  },
+  "new_batch41_component": "Unity_LTA/Batch41/Assets/AUREX/Characters/AurexCharacterInjuryLocomotionDriver.cs",
+  "updated_components": [
+    "Unity_LTA/Batch39/Assets/AUREX/Characters/AurexCharacterMotionStateRouter.cs",
+    "Unity_LTA/Batch31/Assets/AUREX/Characters/AurexCharacterDetailBuilder.cs"
+  ],
+  "features": [
+    "asymmetric left/right injury-adaptive limp and movement-phase gait pulse",
+    "protective arm and forearm posture according to injury severity",
+    "guarded head, torso and pelvis posture responding to head/torso/limb injuries",
+    "live use of saved Batch40 injury severities and smooth fade during recovery",
+    "reversible presentation enable/disable controls",
+    "fixed reusable target buffers avoid per-frame array allocation"
+  ],
+  "verification": {
+    "python_tests": "95 passed",
+    "csharp_structural_check": "24 source files passed delimiter and preprocessor checks",
+    "unity_meta": "24 unique GUIDs",
+    "integration_patch_parse": "10/10 root patches passed git apply --numstat",
+    "zip_integrity": "PASS",
+    "sha256": "verified",
+    "recovery_copy": "byte-identical",
+    "unity_compile": "not run",
+    "play_mode": "not run",
+    "android_apk": "not built",
+    "device_test": "not run"
+  },
+  "recovery_warning": "This is a cumulative character source overlay, not the missing full Unity project archive. It does not include full world scenes, final imported character model, final animation controller, production materials, audio assets or an APK.",
+  "source_files": [
+    "Unity_LTA/Batch31/Assets/AUREX/Characters/AurexCharacterDetailBuilder.cs",
+    "Unity_LTA/Batch32R/Assets/AUREX/Characters/AurexCharacterPresenceDriver.cs",
+    "Unity_LTA/Batch32R/Assets/AUREX/Characters/AurexCharacterReachDriver.cs",
+    "Unity_LTA/Batch32R/Assets/AUREX/Characters/AurexCharacterReachMath.cs",
+    "Unity_LTA/Batch32R/Assets/AUREX/Characters/AurexCharacterInteractionBridge.cs",
+    "Unity_LTA/Batch33/Assets/AUREX/Characters/AurexCharacterFacialExpressionDriver.cs",
+    "Unity_LTA/Batch33/Assets/AUREX/Characters/AurexCharacterHairMotionDriver.cs",
+    "Unity_LTA/Batch33/Assets/AUREX/Characters/AurexCharacterCustomizationDriver.cs",
+    "Unity_LTA/Batch33/Assets/AUREX/Characters/AurexCharacterAnimationSignalBridge.cs",
+    "Unity_LTA/Batch34/Assets/AUREX/Characters/AurexCharacterEquipmentSocketDriver.cs",
+    "Unity_LTA/Batch34/Assets/AUREX/Characters/AurexCharacterFootContactDriver.cs",
+    "Unity_LTA/Batch35/Assets/AUREX/Characters/AurexCharacterLoadoutDriver.cs",
+    "Unity_LTA/Batch36/Assets/AUREX/Characters/AurexCharacterHandPoseDriver.cs",
+    "Unity_LTA/Batch36/Assets/AUREX/Characters/AurexCharacterClothMotionDriver.cs",
+    "Unity_LTA/Batch36/Assets/AUREX/Characters/AurexCharacterSurfaceResponseDriver.cs",
+    "Unity_LTA/Batch36/Assets/AUREX/Characters/AurexCharacterConditionResponseDriver.cs",
+    "Unity_LTA/Batch37/Assets/AUREX/Characters/AurexCharacterFootstepDriver.cs",
+    "Unity_LTA/Batch37/Assets/AUREX/Characters/AurexCharacterImpactResponseDriver.cs",
+    "Unity_LTA/Batch38/Assets/AUREX/Characters/AurexCharacterEyeFocusDriver.cs",
+    "Unity_LTA/Batch38/Assets/AUREX/Characters/AurexCharacterSpeechVisemeDriver.cs",
+    "Unity_LTA/Batch39/Assets/AUREX/Characters/AurexCharacterBalanceDriver.cs",
+    "Unity_LTA/Batch39/Assets/AUREX/Characters/AurexCharacterMotionStateRouter.cs",
+    "Unity_LTA/Batch40/Assets/AUREX/Characters/AurexCharacterInjuryMobilityDriver.cs",
+    "Unity_LTA/Batch40/Assets/AUREX/Characters/AurexCharacterDamageResponseDriver.cs",
+    "Unity_LTA/Batch41/Assets/AUREX/Characters/AurexCharacterInjuryLocomotionDriver.cs"
+  ],
+  "all_source_scope": "24 C# source files and their 24 Unity .meta files plus docs, patches, tests and manifests"
+}
