@@ -153,10 +153,6 @@ namespace AUREX.Engine
             AurexCharacterSpeechVisemeDriver speechVisemes = GetComponent<AurexCharacterSpeechVisemeDriver>();
             if (speechVisemes == null) speechVisemes = gameObject.AddComponent<AurexCharacterSpeechVisemeDriver>();
             speechVisemes.Initialize(head, GetComponentsInChildren<SkinnedMeshRenderer>(true));
-
-
-
-
         }
 
         public void SetWeaponGrip(bool equipped, bool aiming)
