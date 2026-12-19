@@ -136,6 +136,15 @@ namespace AUREX.Engine
             if (conditionResponse == null) conditionResponse = gameObject.AddComponent<AurexCharacterConditionResponseDriver>();
             conditionResponse.Initialize(presence, facial, surfaceResponse, hair, clothMotion, handPose);
 
+            // Batch 37: material-aware steps and landing feedback.
+            AurexCharacterFootstepDriver footsteps = GetComponent<AurexCharacterFootstepDriver>();
+            if (footsteps == null) footsteps = gameObject.AddComponent<AurexCharacterFootstepDriver>();
+            footsteps.Initialize(characterAnimator, surfaceResponse, motor);
+
+            AurexCharacterImpactResponseDriver impactResponse = GetComponent<AurexCharacterImpactResponseDriver>();
+            if (impactResponse == null) impactResponse = gameObject.AddComponent<AurexCharacterImpactResponseDriver>();
+            impactResponse.Initialize(conditionResponse);
+
             // Batch 35: persistent item loadout and optional two-hand support grip.
             AurexCharacterLoadoutDriver loadout = GetComponent<AurexCharacterLoadoutDriver>();
             if (loadout == null) loadout = gameObject.AddComponent<AurexCharacterLoadoutDriver>();
