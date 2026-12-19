@@ -90,7 +90,7 @@ namespace AUREX.Engine
 
             AurexCharacterHairMotionDriver hair = GetComponent<AurexCharacterHairMotionDriver>();
             if (hair == null) hair = gameObject.AddComponent<AurexCharacterHairMotionDriver>();
-            hair.Initialize(GetComponentsInChildren<Transform>(true));
+            hair.Initialize(GetComponentsInChildren<Transform>(true), motor, weather);
 
             AurexCharacterAnimationSignalBridge animationSignals = GetComponent<AurexCharacterAnimationSignalBridge>();
             if (animationSignals == null) animationSignals = gameObject.AddComponent<AurexCharacterAnimationSignalBridge>();
