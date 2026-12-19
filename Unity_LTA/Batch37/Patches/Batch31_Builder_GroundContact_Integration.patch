@@ -1,0 +1,13 @@
+--- a/Unity_LTA/Batch31/Assets/AUREX/Characters/AurexCharacterDetailBuilder.cs
++++ b/Unity_LTA/Batch31/Assets/AUREX/Characters/AurexCharacterDetailBuilder.cs
+@@ -1,1 +1,10 @@
+             conditionResponse.Initialize(presence, facial, surfaceResponse, hair, clothMotion, handPose);
++
++            // Batch 37: material-aware steps and landing feedback.
++            AurexCharacterFootstepDriver footsteps = GetComponent<AurexCharacterFootstepDriver>();
++            if (footsteps == null) footsteps = gameObject.AddComponent<AurexCharacterFootstepDriver>();
++            footsteps.Initialize(characterAnimator, surfaceResponse, motor);
++
++            AurexCharacterImpactResponseDriver impactResponse = GetComponent<AurexCharacterImpactResponseDriver>();
++            if (impactResponse == null) impactResponse = gameObject.AddComponent<AurexCharacterImpactResponseDriver>();
++            impactResponse.Initialize(conditionResponse);
