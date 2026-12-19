@@ -1,0 +1,56 @@
+{
+  "project": "LTA — Legends Through Adventures",
+  "release": "Cumulative Character Source Overlay — Batch32R + Batch33 + Batch34 + Batch35 + Batch36 + Batch37",
+  "release_type": "source overlay only; not a full Unity project or APK",
+  "unity_target": "6000.7.0f1",
+  "repository": "aurexcompany756-ship-it/LTA",
+  "branch": "unity-lta-batch37-ground-contact",
+  "parent_branch": "unity-lta-batch36-character-feel",
+  "base_character_branch": "unity-lta-batch31-character-detail",
+  "archive": {
+    "filename": "LTA_Character_Batch32R_Batch37_Unified_Source_Overlay.zip",
+    "bytes": 82037,
+    "entries": 75,
+    "sha256": "97c45b9caf307be1f48e02af36e39c1e6398b0e94146f3006872b7564d55fd0c",
+    "checksum_sidecar": "Unity_LTA/Batch37/LTA_Character_Batch32R_Batch37_Unified_Source_Overlay.zip.sha256",
+    "zip_integrity": "PASS",
+    "binary_hosted_in_repo": false,
+    "reproducible_from_branch_sources": true
+  },
+  "counts": {
+    "csharp": 17,
+    "unity_meta": 17,
+    "python_tests": 51,
+    "integration_patches": 6
+  },
+  "systems": [
+    "target-aware head look, gestures and two-bone reach",
+    "facial expressions and automatic blinking with simple-rig fallback",
+    "hair movement in wind/weather/swimming and hand grooming gesture",
+    "appearance/body customization with JSON persistence",
+    "Animator signal bridge for locomotion and interaction states",
+    "equipment sockets, Humanoid foot contact and persistent six-slot loadout",
+    "two-handed item support grip and procedural finger poses",
+    "spring-based loose-clothing motion",
+    "wetness/dirt/snow surface response via MaterialPropertyBlock",
+    "condition-driven expression and posture response",
+    "surface-aware steps for concrete/asphalt/grass/gravel/sand/wood/metal/water/snow/mud",
+    "automatic footstep cadence and Animator footstep events",
+    "footstep dirt/wetness feedback",
+    "landing impact expression/audio/event hook"
+  ],
+  "verification": {
+    "python_tests": "51 passed",
+    "csharp_structural_check": "17 files passed delimiter/preprocessor checks",
+    "unity_meta": "17 unique GUIDs",
+    "integration_patches": "6/6 passed git apply --numstat",
+    "zip_integrity": "PASS",
+    "sha256": "verified",
+    "recovery_copy": "byte-identical",
+    "unity_compile": "not run",
+    "play_mode": "not run",
+    "android_apk": "not built",
+    "device_test": "not run"
+  },
+  "recovery_warning": "The missing full Unity project archive, world scenes, production character model, sound assets and final shader content are not reconstructed by this source overlay."
+}
