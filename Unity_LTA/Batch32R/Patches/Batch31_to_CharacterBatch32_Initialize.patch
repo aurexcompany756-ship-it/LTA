@@ -1,0 +1,20 @@
+--- a/Assets/AUREX/Characters/AurexCharacterDetailBuilder.cs
++++ b/Assets/AUREX/Characters/AurexCharacterDetailBuilder.cs
+@@ -71,4 +71,17 @@
+             BuildHands();
+             BuildBootDetails();
+             CombineStaticDetails();
++
++            // Batch 32R: attach the interaction-presence layer to the existing replaceable rig.
++            AurexCharacterPresenceDriver presence = GetComponent<AurexCharacterPresenceDriver>();
++            if (presence == null) presence = gameObject.AddComponent<AurexCharacterPresenceDriver>();
++            presence.Initialize(head, upperBody, lowerArms);
++
++            AurexCharacterReachDriver reach = GetComponent<AurexCharacterReachDriver>();
++            if (reach == null) reach = gameObject.AddComponent<AurexCharacterReachDriver>();
++            reach.Initialize(lowerArms, presence);
++
++            AurexCharacterInteractionBridge interactionBridge = GetComponent<AurexCharacterInteractionBridge>();
++            if (interactionBridge == null) interactionBridge = gameObject.AddComponent<AurexCharacterInteractionBridge>();
++            interactionBridge.Initialize(presence, reach);
+         }
