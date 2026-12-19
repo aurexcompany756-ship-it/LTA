@@ -94,11 +94,24 @@ namespace AUREX.Engine
 
             AurexCharacterAnimationSignalBridge animationSignals = GetComponent<AurexCharacterAnimationSignalBridge>();
             if (animationSignals == null) animationSignals = gameObject.AddComponent<AurexCharacterAnimationSignalBridge>();
-            animationSignals.Initialize(GetComponentInChildren<Animator>(true));
+            Animator characterAnimator = GetComponentInChildren<Animator>(true);
+            animationSignals.Initialize(characterAnimator);
 
             AurexCharacterCustomizationDriver customization = GetComponent<AurexCharacterCustomizationDriver>();
             if (customization == null) customization = gameObject.AddComponent<AurexCharacterCustomizationDriver>();
             customization.Initialize(head, upperBody, lowerArms, GetComponentsInChildren<Renderer>(true));
+
+            // Batch 34: optional carried equipment sockets and Humanoid foot contact.
+            AurexCharacterEquipmentSocketDriver equipment = GetComponent<AurexCharacterEquipmentSocketDriver>();
+            if (equipment == null) equipment = gameObject.AddComponent<AurexCharacterEquipmentSocketDriver>();
+            equipment.Initialize(transform);
+
+            if (characterAnimator != null)
+            {
+                AurexCharacterFootContactDriver footContact = characterAnimator.GetComponent<AurexCharacterFootContactDriver>();
+                if (footContact == null) footContact = characterAnimator.gameObject.AddComponent<AurexCharacterFootContactDriver>();
+                footContact.Initialize(characterAnimator);
+            }
         }
 
         public void SetWeaponGrip(bool equipped, bool aiming)
