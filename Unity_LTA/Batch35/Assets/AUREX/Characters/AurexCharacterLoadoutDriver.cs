@@ -103,6 +103,21 @@ namespace AUREX.Engine
         public void SetHandPoseDriver(AurexCharacterHandPoseDriver driver)
         {
             handPose = driver;
+            if (handPose == null) return;
+
+            // Re-apply poses after a saved loadout may already have been restored during Initialize.
+            foreach (KeyValuePair<AurexCharacterLoadoutSlot, string> pair in equippedIds)
+            {
+                AurexCharacterLoadoutItemDefinition definition = FindDefinition(pair.Value);
+                if (definition == null) continue;
+                if (pair.Key == AurexCharacterLoadoutSlot.Primary)
+                    handPose.SetHandPose(1, definition.handPose);
+                else if (pair.Key == AurexCharacterLoadoutSlot.Secondary)
+                    handPose.SetHandPose(0, definition.handPose);
+
+                if (pair.Key == AurexCharacterLoadoutSlot.Primary && definition.useTwoHands)
+                    handPose.SetHandPose(definition.secondaryArmIndex, AurexCharacterHandPose.Support);
+            }
         }
 
         public void RegisterDefinition(AurexCharacterLoadoutItemDefinition definition)
@@ -164,7 +179,8 @@ namespace AUREX.Engine
         public bool Unequip(AurexCharacterLoadoutSlot slot, bool save = true)
         {
             GameObject instance;
-            if (hasTwoHandSlot && twoHandSlot == slot)
+            bool wasTwoHand = hasTwoHandSlot && twoHandSlot == slot;
+            if (wasTwoHand)
             {
                 if (reach != null) reach.EndReach();
                 hasTwoHandSlot = false;
@@ -182,6 +198,7 @@ namespace AUREX.Engine
             {
                 if (slot == AurexCharacterLoadoutSlot.Primary) handPose.SetHandPose(1, AurexCharacterHandPose.Relaxed);
                 else if (slot == AurexCharacterLoadoutSlot.Secondary) handPose.SetHandPose(0, AurexCharacterHandPose.Relaxed);
+                if (wasTwoHand) handPose.SetHandPose(0, AurexCharacterHandPose.Relaxed);
             }
             if (save) SaveWhenAllowed();
             return existed;
