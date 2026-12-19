@@ -83,6 +83,24 @@ namespace AUREX.Engine
             talking = intensity > 0.01f;
         }
 
+        public bool SetViseme(string phonemeName, float intensity01 = 1f)
+        {
+            if (string.IsNullOrEmpty(phonemeName)) return false;
+            AurexCharacterViseme parsed;
+            if (!Enum.TryParse(phonemeName, true, out parsed))
+            {
+                string normalized = phonemeName.Trim().ToLowerInvariant();
+                if (normalized == "aa" || normalized == "ah") parsed = AurexCharacterViseme.A;
+                else if (normalized == "oh") parsed = AurexCharacterViseme.O;
+                else if (normalized == "ou") parsed = AurexCharacterViseme.U;
+                else if (normalized == "mbp" || normalized == "p" || normalized == "b") parsed = AurexCharacterViseme.M;
+                else if (normalized == "fv" || normalized == "v") parsed = AurexCharacterViseme.F;
+                else return false;
+            }
+            SetViseme(parsed, intensity01);
+            return true;
+        }
+
         public void SetVisemeWeights(float a, float e, float i, float o, float u)
         {
             float[] weights = { Mathf.Clamp01(a), Mathf.Clamp01(e), Mathf.Clamp01(i),
@@ -106,6 +124,7 @@ namespace AUREX.Engine
         public void SetSpeechAmplitude(float amplitude01)
         {
             speechAmplitude = Mathf.Clamp01(amplitude01);
+            currentViseme = AurexCharacterViseme.Neutral;
             talking = speechAmplitude > 0.02f;
             if (bindings.Count > 0)
             {
@@ -188,7 +207,7 @@ namespace AUREX.Engine
             lowerLip.localScale = DivideScale(lowerLip.localScale, appliedScaleMultiplier);
             lowerLip.localRotation = lowerLip.localRotation * Quaternion.Inverse(appliedRotationOffset);
 
-            float target = talking ? speechAmplitude : 0f;
+            float target = talking ? speechAmplitude * GetFallbackOpeningFactor(currentViseme) : 0f;
             float blend = 1f - Mathf.Exp(-Mathf.Max(1f, blendSpeed * 0.075f) * dt);
             currentFallbackAmplitude = Mathf.Lerp(currentFallbackAmplitude, target, blend);
             float amount = currentFallbackAmplitude * fallbackJawStrength;
@@ -199,6 +218,22 @@ namespace AUREX.Engine
             lowerLip.localPosition += appliedPositionOffset;
             lowerLip.localScale = Vector3.Scale(lowerLip.localScale, appliedScaleMultiplier);
             lowerLip.localRotation = lowerLip.localRotation * appliedRotationOffset;
+        }
+
+        private float GetFallbackOpeningFactor(AurexCharacterViseme viseme)
+        {
+            switch (viseme)
+            {
+                case AurexCharacterViseme.A: return 1f;
+                case AurexCharacterViseme.E: return 0.72f;
+                case AurexCharacterViseme.I: return 0.28f;
+                case AurexCharacterViseme.O: return 0.90f;
+                case AurexCharacterViseme.U: return 0.50f;
+                case AurexCharacterViseme.M: return 0f;
+                case AurexCharacterViseme.F: return 0.12f;
+                case AurexCharacterViseme.L: return 0.40f;
+                default: return 1f;
+            }
         }
 
         private static Vector3 DivideScale(Vector3 value, Vector3 divisor)
