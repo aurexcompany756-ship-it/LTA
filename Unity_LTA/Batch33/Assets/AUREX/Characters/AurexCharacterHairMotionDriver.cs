@@ -37,8 +37,18 @@ namespace AUREX.Engine
         private float windStrength;
         private float wetness;
         private bool swimming;
+        private float groomStartedAt = -1f;
+        private float groomStrength;
+        private float groomSide = 1f;
 
         public int BoneCount => bones.Count;
+
+        public void TriggerGroomingMotion(float strength01 = 0.7f, int side = 1)
+        {
+            groomStartedAt = Time.time;
+            groomStrength = Mathf.Clamp01(strength01);
+            groomSide = side < 0 ? -1f : 1f;
+        }
 
         public void Initialize(Transform[] hierarchy, AurexPlayerMotor motor = null, AurexWeatherSystem weather = null)
         {
@@ -105,6 +115,13 @@ namespace AUREX.Engine
             float swayZ = Mathf.Clamp(-localVelocity.z * 1.15f, -maximumSwayDegrees, maximumSwayDegrees);
             float windX = localWind.x * maximumWindDegrees;
             float windZ = localWind.z * maximumWindDegrees;
+            float groom = 0f;
+            if (groomStartedAt >= 0f)
+            {
+                float groomT = Mathf.Clamp01((Time.time - groomStartedAt) / 0.48f);
+                groom = Mathf.Sin(groomT * Mathf.PI) * 16f * groomStrength * groomSide;
+                if (groomT >= 1f) groomStartedAt = -1f;
+            }
 
             for (int i = 0; i < bones.Count; i++)
             {
@@ -115,7 +132,7 @@ namespace AUREX.Engine
                 Quaternion offset = Quaternion.Euler(
                     (swayZ * 0.48f + windZ + wave * 1.3f) * damping * bone.weight,
                     wave * 0.65f * damping * flutter,
-                    (swayX * 0.7f + windX + wave * 1.8f) * damping * bone.weight);
+                    (swayX * 0.7f + windX + wave * 1.8f + groom * (0.55f + (i % 3) * 0.12f)) * damping * bone.weight);
                 bone.transform.localRotation = Quaternion.Slerp(bone.transform.localRotation,
                     bone.restRotation * offset, 1f - Mathf.Exp(-response * dt));
             }
