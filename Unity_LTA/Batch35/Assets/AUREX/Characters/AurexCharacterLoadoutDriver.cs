@@ -18,6 +18,7 @@ namespace AUREX.Engine
         public Vector3 localEulerAngles;
         public Vector3 localScale = Vector3.one;
         public bool useTwoHands;
+        [Range(0f, 1f)] public float carriedLoad01 = 0.12f;
         public AurexCharacterHandPose handPose = AurexCharacterHandPose.Grip;
         [Range(0, 1)] public int secondaryArmIndex;
         public string secondaryGripPath = "Grip_LeftHand";
@@ -85,6 +86,7 @@ namespace AUREX.Engine
         private AurexCharacterEquipmentSocketDriver sockets;
         private AurexCharacterReachDriver reach;
         private AurexCharacterHandPoseDriver handPose;
+        private AurexCharacterBalanceDriver balance;
         private AurexCharacterLoadoutSlot twoHandSlot;
         private bool hasTwoHandSlot;
         private bool suppressSave;
@@ -98,6 +100,12 @@ namespace AUREX.Engine
             reach = reachDriver != null ? reachDriver : GetComponent<AurexCharacterReachDriver>();
             handPose = GetComponent<AurexCharacterHandPoseDriver>();
             if (loadSavedLoadoutOnInitialize) LoadSavedLoadout();
+        }
+
+        public void SetBalanceDriver(AurexCharacterBalanceDriver driver)
+        {
+            balance = driver;
+            UpdateCarriedLoad();
         }
 
         public void SetHandPoseDriver(AurexCharacterHandPoseDriver driver)
@@ -172,6 +180,7 @@ namespace AUREX.Engine
                 }
             }
 
+            UpdateCarriedLoad();
             SaveWhenAllowed();
             return true;
         }
@@ -194,6 +203,7 @@ namespace AUREX.Engine
             }
             instances.Remove(slot);
             equippedIds.Remove(slot);
+            UpdateCarriedLoad();
             if (handPose != null)
             {
                 if (slot == AurexCharacterLoadoutSlot.Primary) handPose.SetHandPose(1, AurexCharacterHandPose.Relaxed);
@@ -315,6 +325,18 @@ namespace AUREX.Engine
             grip.localPosition = definition.fallbackGripPosition;
             grip.localEulerAngles = definition.fallbackGripEulerAngles;
             return grip;
+        }
+
+        private void UpdateCarriedLoad()
+        {
+            if (balance == null) return;
+            float totalLoad = 0f;
+            foreach (KeyValuePair<AurexCharacterLoadoutSlot, string> pair in equippedIds)
+            {
+                AurexCharacterLoadoutItemDefinition definition = FindDefinition(pair.Value);
+                if (definition != null) totalLoad += Mathf.Clamp01(definition.carriedLoad01);
+            }
+            balance.SetCarryingLoad01(Mathf.Clamp01(totalLoad));
         }
 
         private void SaveWhenAllowed()
