@@ -1,0 +1,58 @@
+{
+  "project": "LTA — Legends Through Adventures",
+  "release": "Cumulative Character Source Overlay — Batch32R + Batch33 + Batch34 + Batch35 + Batch36 + Batch37 + Batch38",
+  "release_type": "source overlay only; not a complete Unity project and not an APK",
+  "unity_target": "6000.7.0f1",
+  "repository": "aurexcompany756-ship-it/LTA",
+  "branch": "unity-lta-batch38-face-performance",
+  "parent_branch": "unity-lta-batch37-ground-contact",
+  "base_character_branch": "unity-lta-batch31-character-detail",
+  "archive": {
+    "filename": "LTA_Character_Batch32R_Batch38_Unified_Source_Overlay.zip",
+    "bytes": 92146,
+    "entries": 83,
+    "sha256": "3665242562168d19a2df60ba8523f82093ad5b4a70f7d2dbb735067dcc6b3a92",
+    "checksum_sidecar": "Unity_LTA/Batch38/LTA_Character_Batch32R_Batch38_Unified_Source_Overlay.zip.sha256",
+    "zip_integrity": "PASS",
+    "binary_hosted_in_repo": false,
+    "reproducible_from_branch_sources": true,
+    "local_recovery_copy": "/mnt/data/recovery/LTA_Character_Batch32R_Batch38_Unified_Source_Overlay.zip",
+    "recovery_copy_is_byte_identical": true
+  },
+  "counts": {
+    "csharp": 19,
+    "unity_meta": 19,
+    "python_tests": 60,
+    "integration_patches": 7
+  },
+  "systems": [
+    "target-aware head look, social gestures and two-bone interaction reach",
+    "facial expressions, blinking and simple-rig fallback",
+    "hair movement in wind, weather, swimming and hand grooming",
+    "appearance customization and JSON persistence",
+    "Animator signal bridge for locomotion/interaction state",
+    "equipment sockets, foot contact IK and six-slot persistent loadout",
+    "two-hand support grip and procedural finger poses",
+    "cloth secondary spring motion",
+    "wetness, dirt and snow shader response through MaterialPropertyBlock",
+    "condition-driven expression and posture",
+    "surface-aware footsteps and landing feedback",
+    "target-aware eye focus and randomized micro-saccades",
+    "speech visemes A/E/I/O/U/M/F/L and string phoneme aliases",
+    "reversible simple-rig lower-lip fallback with different mouth opening per phoneme"
+  ],
+  "verification": {
+    "python_tests": "60 passed",
+    "csharp_structural_check": "19 source files passed delimiter and preprocessor checks",
+    "unity_meta": "19 unique GUIDs",
+    "integration_patches": "7/7 passed git apply --numstat",
+    "zip_integrity": "PASS",
+    "sha256": "verified",
+    "recovery_copy": "byte-identical",
+    "unity_compile": "not run",
+    "play_mode": "not run",
+    "android_apk": "not built",
+    "device_test": "not run"
+  },
+  "recovery_warning": "The missing full Unity project archive, world scenes, imported production character model, voice assets and final materials are not reconstructed by this source-only overlay. Runtime Unity validation is still required."
+}
