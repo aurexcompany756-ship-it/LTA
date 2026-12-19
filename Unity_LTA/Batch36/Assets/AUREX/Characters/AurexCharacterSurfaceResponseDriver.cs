@@ -18,6 +18,7 @@ namespace AUREX.Engine
             public bool dirt;
             public bool snow;
             public MaterialPropertyBlock block;
+            public MaterialPropertyBlock originalBlock;
         }
 
         private static readonly int WetnessId = Shader.PropertyToID("_Wetness");
@@ -67,7 +68,7 @@ namespace AUREX.Engine
         public void SetRainExposure(float rain01, float windDrivenRain01)
         {
             float rain = Mathf.Clamp01(rain01);
-            targetWetness = Mathf.Max(targetWetness, Mathf.Clamp01(rain * 0.72f + Mathf.Clamp01(windDrivenRain01) * 0.28f));
+            targetWetness = Mathf.Clamp01(rain * 0.72f + Mathf.Clamp01(windDrivenRain01) * 0.28f);
         }
 
         public void SetSnowExposure(float snow01, float temperatureComfort01)
@@ -124,8 +125,10 @@ namespace AUREX.Engine
                     wet = hasWet,
                     dirt = hasDirt,
                     snow = hasSnow,
-                    block = new MaterialPropertyBlock()
+                    block = new MaterialPropertyBlock(),
+                    originalBlock = new MaterialPropertyBlock()
                 });
+                renderer.GetPropertyBlock(bindings[bindings.Count - 1].originalBlock);
             }
         }
 
@@ -160,7 +163,7 @@ namespace AUREX.Engine
             for (int i = 0; i < bindings.Count; i++)
             {
                 if (bindings[i].renderer == null) continue;
-                bindings[i].renderer.SetPropertyBlock(null);
+                bindings[i].renderer.SetPropertyBlock(bindings[i].originalBlock);
             }
         }
     }
