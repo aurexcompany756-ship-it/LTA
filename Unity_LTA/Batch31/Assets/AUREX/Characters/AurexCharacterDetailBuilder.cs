@@ -70,6 +70,35 @@ namespace AUREX.Engine
             BuildHands();
             BuildBootDetails();
             CombineStaticDetails();
+
+            // Batch 32R / 33: install the optional interaction, identity and animation layers.
+            AurexCharacterPresenceDriver presence = GetComponent<AurexCharacterPresenceDriver>();
+            if (presence == null) presence = gameObject.AddComponent<AurexCharacterPresenceDriver>();
+            presence.Initialize(head, upperBody, lowerArms);
+
+            AurexCharacterReachDriver reach = GetComponent<AurexCharacterReachDriver>();
+            if (reach == null) reach = gameObject.AddComponent<AurexCharacterReachDriver>();
+            reach.Initialize(lowerArms, presence);
+
+            AurexCharacterInteractionBridge interactionBridge = GetComponent<AurexCharacterInteractionBridge>();
+            if (interactionBridge == null) interactionBridge = gameObject.AddComponent<AurexCharacterInteractionBridge>();
+            interactionBridge.Initialize(presence, reach);
+
+            AurexCharacterFacialExpressionDriver facial = GetComponent<AurexCharacterFacialExpressionDriver>();
+            if (facial == null) facial = gameObject.AddComponent<AurexCharacterFacialExpressionDriver>();
+            facial.Initialize(head, GetComponentsInChildren<SkinnedMeshRenderer>(true));
+
+            AurexCharacterHairMotionDriver hair = GetComponent<AurexCharacterHairMotionDriver>();
+            if (hair == null) hair = gameObject.AddComponent<AurexCharacterHairMotionDriver>();
+            hair.Initialize(GetComponentsInChildren<Transform>(true));
+
+            AurexCharacterAnimationSignalBridge animationSignals = GetComponent<AurexCharacterAnimationSignalBridge>();
+            if (animationSignals == null) animationSignals = gameObject.AddComponent<AurexCharacterAnimationSignalBridge>();
+            animationSignals.Initialize(GetComponentInChildren<Animator>(true));
+
+            AurexCharacterCustomizationDriver customization = GetComponent<AurexCharacterCustomizationDriver>();
+            if (customization == null) customization = gameObject.AddComponent<AurexCharacterCustomizationDriver>();
+            customization.Initialize(head, upperBody, lowerArms, GetComponentsInChildren<Renderer>(true));
         }
 
         public void SetWeaponGrip(bool equipped, bool aiming)
