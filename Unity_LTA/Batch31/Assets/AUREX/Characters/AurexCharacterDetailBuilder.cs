@@ -172,9 +172,13 @@ namespace AUREX.Engine
             if (damageResponse == null) damageResponse = gameObject.AddComponent<AurexCharacterDamageResponseDriver>();
             damageResponse.Initialize(characterAnimator, injuryMobility, balance, conditionResponse);
 
+            AurexCharacterInjuryLocomotionDriver injuryLocomotion = GetComponent<AurexCharacterInjuryLocomotionDriver>();
+            if (injuryLocomotion == null) injuryLocomotion = gameObject.AddComponent<AurexCharacterInjuryLocomotionDriver>();
+            injuryLocomotion.Initialize(injuryMobility, transform, upperBody, lowerArms);
+
             motionRouter.Initialize(characterAnimator, GetComponent<CharacterController>(), motor,
                 animationSignals, footsteps, balance, presence, handPose, conditionResponse,
-                impactResponse, eyeFocus, speechVisemes, injuryMobility, damageResponse);
+                impactResponse, eyeFocus, speechVisemes, injuryMobility, damageResponse, injuryLocomotion);
         }
 
         public void SetWeaponGrip(bool equipped, bool aiming)
