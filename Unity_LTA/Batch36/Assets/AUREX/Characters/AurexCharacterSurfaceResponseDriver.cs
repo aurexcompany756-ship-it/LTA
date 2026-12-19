@@ -35,6 +35,7 @@ namespace AUREX.Engine
         [SerializeField, Range(0f, 1f)] private float snowColdThreshold = 0.2f;
 
         private readonly List<SurfaceBinding> bindings = new List<SurfaceBinding>();
+        private readonly HashSet<Renderer> added = new HashSet<Renderer>();
         private float targetWetness;
         private float targetDirt;
         private float targetSnow;
@@ -50,6 +51,7 @@ namespace AUREX.Engine
         public void Initialize(Renderer[] allRenderers)
         {
             bindings.Clear();
+            added.Clear();
             AddBindings(skinRenderers);
             AddBindings(clothingRenderers);
             AddBindings(hairRenderers);
@@ -107,7 +109,7 @@ namespace AUREX.Engine
             for (int i = 0; i < renderers.Length; i++)
             {
                 Renderer renderer = renderers[i];
-                if (renderer == null) continue;
+                if (renderer == null || !added.Add(renderer)) continue;
                 Material[] materials = renderer.sharedMaterials;
                 bool hasWet = false, hasDirt = false, hasSnow = false;
                 for (int m = 0; m < materials.Length; m++)
