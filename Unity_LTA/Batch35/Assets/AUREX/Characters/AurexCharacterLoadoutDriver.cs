@@ -18,6 +18,7 @@ namespace AUREX.Engine
         public Vector3 localEulerAngles;
         public Vector3 localScale = Vector3.one;
         public bool useTwoHands;
+        public AurexCharacterHandPose handPose = AurexCharacterHandPose.Grip;
         [Range(0, 1)] public int secondaryArmIndex;
         public string secondaryGripPath = "Grip_LeftHand";
         public Vector3 fallbackGripPosition = new Vector3(-0.12f, 0f, 0.02f);
@@ -83,6 +84,7 @@ namespace AUREX.Engine
             new Dictionary<AurexCharacterLoadoutSlot, string>();
         private AurexCharacterEquipmentSocketDriver sockets;
         private AurexCharacterReachDriver reach;
+        private AurexCharacterHandPoseDriver handPose;
         private AurexCharacterLoadoutSlot twoHandSlot;
         private bool hasTwoHandSlot;
         private bool suppressSave;
@@ -94,7 +96,13 @@ namespace AUREX.Engine
         {
             sockets = socketDriver != null ? socketDriver : GetComponent<AurexCharacterEquipmentSocketDriver>();
             reach = reachDriver != null ? reachDriver : GetComponent<AurexCharacterReachDriver>();
+            handPose = GetComponent<AurexCharacterHandPoseDriver>();
             if (loadSavedLoadoutOnInitialize) LoadSavedLoadout();
+        }
+
+        public void SetHandPoseDriver(AurexCharacterHandPoseDriver driver)
+        {
+            handPose = driver;
         }
 
         public void RegisterDefinition(AurexCharacterLoadoutItemDefinition definition)
@@ -133,11 +141,17 @@ namespace AUREX.Engine
 
             instances[slot] = instance;
             equippedIds[slot] = itemId;
+            if (handPose != null)
+            {
+                if (slot == AurexCharacterLoadoutSlot.Primary) handPose.SetHandPose(1, definition.handPose);
+                else if (slot == AurexCharacterLoadoutSlot.Secondary) handPose.SetHandPose(0, definition.handPose);
+            }
             if (definition.useTwoHands && slot == AurexCharacterLoadoutSlot.Primary && reach != null)
             {
                 Transform grip = FindOrCreateSecondaryGrip(instance.transform, definition);
                 if (grip != null && reach.BeginReach(grip, definition.secondaryArmIndex))
                 {
+                    if (handPose != null) handPose.SetHandPose(definition.secondaryArmIndex, AurexCharacterHandPose.Support);
                     twoHandSlot = slot;
                     hasTwoHandSlot = true;
                 }
@@ -164,6 +178,11 @@ namespace AUREX.Engine
             }
             instances.Remove(slot);
             equippedIds.Remove(slot);
+            if (handPose != null)
+            {
+                if (slot == AurexCharacterLoadoutSlot.Primary) handPose.SetHandPose(1, AurexCharacterHandPose.Relaxed);
+                else if (slot == AurexCharacterLoadoutSlot.Secondary) handPose.SetHandPose(0, AurexCharacterHandPose.Relaxed);
+            }
             if (save) SaveWhenAllowed();
             return existed;
         }
