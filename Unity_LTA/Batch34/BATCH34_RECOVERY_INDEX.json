@@ -1,0 +1,29 @@
+{
+  "project": "LTA — Legends Through Adventures",
+  "release": "Cumulative Character Source Overlay — Batch32R + Batch33 + Batch34",
+  "branch": "unity-lta-batch34-character-actions",
+  "parent_branch": "unity-lta-batch33-character-core",
+  "base_character_branch": "unity-lta-batch31-character-detail",
+  "source_scope": "cumulative character source overlay only; not a full Unity project",
+  "new_sources": [
+    "Unity_LTA/Batch34/Assets/AUREX/Characters/AurexCharacterEquipmentSocketDriver.cs",
+    "Unity_LTA/Batch34/Assets/AUREX/Characters/AurexCharacterFootContactDriver.cs"
+  ],
+  "integrated_builder": "Unity_LTA/Batch31/Assets/AUREX/Characters/AurexCharacterDetailBuilder.cs",
+  "features": [
+    "Hand-held, back, hip, head and custom equipment sockets with transform restoration",
+    "Optional Humanoid foot IK with slope filtering and smoothed ground contact",
+    "All Batch32R reach/gesture systems and Batch33 face/hair/wardrobe/Animator systems retained"
+  ],
+  "verification": {
+    "python_tests": "25 passed locally",
+    "csharp_structural_check": "10 source files passed delimiter check",
+    "unity_meta": "10 files with unique GUIDs",
+    "patch_parse": "git apply --numstat passed",
+    "unity_compile": "not run",
+    "play_mode": "not run",
+    "android_apk": "not built",
+    "device_test": "not run"
+  },
+  "recovery_warning": "Full Unity project archive, scenes, world assets and imported models are not included or reconstructed."
+}
