@@ -118,6 +118,24 @@ namespace AUREX.Engine
             if (loadout == null) loadout = gameObject.AddComponent<AurexCharacterLoadoutDriver>();
             loadout.Initialize(equipment, reach);
 
+            // Batch 36: natural finger posing, loose clothing response and condition-driven face.
+            AurexCharacterHandPoseDriver handPose = GetComponent<AurexCharacterHandPoseDriver>();
+            if (handPose == null) handPose = gameObject.AddComponent<AurexCharacterHandPoseDriver>();
+            handPose.Initialize(transform);
+            loadout.SetHandPoseDriver(handPose);
+
+            AurexCharacterClothMotionDriver clothMotion = GetComponent<AurexCharacterClothMotionDriver>();
+            if (clothMotion == null) clothMotion = gameObject.AddComponent<AurexCharacterClothMotionDriver>();
+            clothMotion.Initialize(GetComponentsInChildren<Transform>(true));
+
+            AurexCharacterSurfaceResponseDriver surfaceResponse = GetComponent<AurexCharacterSurfaceResponseDriver>();
+            if (surfaceResponse == null) surfaceResponse = gameObject.AddComponent<AurexCharacterSurfaceResponseDriver>();
+            surfaceResponse.Initialize(GetComponentsInChildren<Renderer>(true));
+
+            AurexCharacterConditionResponseDriver conditionResponse = GetComponent<AurexCharacterConditionResponseDriver>();
+            if (conditionResponse == null) conditionResponse = gameObject.AddComponent<AurexCharacterConditionResponseDriver>();
+            conditionResponse.Initialize(presence, facial, surfaceResponse);
+
             // Batch 35: persistent item loadout and optional two-hand support grip.
             AurexCharacterLoadoutDriver loadout = GetComponent<AurexCharacterLoadoutDriver>();
             if (loadout == null) loadout = gameObject.AddComponent<AurexCharacterLoadoutDriver>();
