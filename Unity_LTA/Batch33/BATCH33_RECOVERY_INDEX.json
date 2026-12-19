@@ -1,0 +1,30 @@
+{
+  "project": "LTA — Legends Through Adventures",
+  "release": "Character Core Batch33",
+  "branch": "unity-lta-batch33-character-core",
+  "base_recovery_branch": "unity-lta-batch32r-character-interaction",
+  "base_character_commit": "0842edbe18cef0b228d1efe106c376f47e3d8076",
+  "scope": "cumulative character source overlay; not a full Unity project archive",
+  "new_scripts": [
+    "Assets/AUREX/Characters/AurexCharacterFacialExpressionDriver.cs",
+    "Assets/AUREX/Characters/AurexCharacterHairMotionDriver.cs",
+    "Assets/AUREX/Characters/AurexCharacterCustomizationDriver.cs",
+    "Assets/AUREX/Characters/AurexCharacterAnimationSignalBridge.cs"
+  ],
+  "integrated_source": "Unity_LTA/Batch31/Assets/AUREX/Characters/AurexCharacterDetailBuilder.cs",
+  "inherited_batch32r": [
+    "AurexCharacterPresenceDriver.cs",
+    "AurexCharacterReachDriver.cs",
+    "AurexCharacterReachMath.cs",
+    "AurexCharacterInteractionBridge.cs"
+  ],
+  "verification": {
+    "python_tests": "19 passed in local cumulative overlay",
+    "csharp_brace_structure": "passed for 8 files",
+    "unity_compile": "not run",
+    "play_mode": "not run",
+    "android_apk": "not built",
+    "device_test": "not run"
+  },
+  "recovery_warning": "The missing large Unity project archive and world assets are not reconstructed by this source-only extension."
+}
