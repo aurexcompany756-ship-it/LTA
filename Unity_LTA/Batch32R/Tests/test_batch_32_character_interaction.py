@@ -143,5 +143,5 @@ def test_meta_guids_are_unique_and_well_formed():
         match = re.search(r"^guid: ([0-9a-f]{32})$", path.read_text(encoding="utf-8"), re.M)
         assert match, path.name
         guids.append(match.group(1))
-    assert len(guids) == 4
-    assert len(set(guids)) == 4
+    assert len(guids) == 21
+    assert len(set(guids)) == 21
