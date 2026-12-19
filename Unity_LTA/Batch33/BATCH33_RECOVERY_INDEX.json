@@ -24,7 +24,16 @@
     "unity_compile": "not run",
     "play_mode": "not run",
     "android_apk": "not built",
-    "device_test": "not run"
+    "device_test": "not run",
+    "local_cumulative_tests": "19 passed"
   },
-  "recovery_warning": "The missing large Unity project archive and world assets are not reconstructed by this source-only extension."
+  "recovery_warning": "The missing large Unity project archive and world assets are not reconstructed by this source-only extension.",
+  "overlay_archive": {
+    "filename": "LTA_Character_Batch32R_Batch33_Unified_Source_Overlay.zip",
+    "bytes": 43007,
+    "sha256": "fe8427e6d0c172699fa8bc2d45becbeee27c4ddce52f6ed3b6b85ad7089d00ff",
+    "checksum_sidecar": "LTA_Character_Batch32R_Batch33_Unified_Source_Overlay.zip.sha256",
+    "archive_binary_hosted_in_repo": false,
+    "reproducible_from_branch_sources": true
+  }
 }
