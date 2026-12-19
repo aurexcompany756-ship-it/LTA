@@ -49,6 +49,17 @@ namespace AUREX.Engine
         private float nextBlinkAt;
         private float blinkStartedAt = -1f;
         private AurexCharacterExpression expression;
+        private float expressionIntensity = 1f;
+        private Transform[] browBones = new Transform[0];
+        private Quaternion[] browBaseRotations = new Quaternion[0];
+        private Vector3[] browBasePositions = new Vector3[0];
+        private Transform upperLip;
+        private Transform lowerLip;
+        private Vector3 upperLipBaseScale;
+        private Vector3 lowerLipBaseScale;
+        private Vector3 lowerLipBasePosition;
+        private Quaternion upperLipBaseRotation;
+        private Quaternion lowerLipBaseRotation;
 
         public AurexCharacterExpression CurrentExpression => expression;
         public bool IsBlinking => blinkStartedAt >= 0f && Time.time - blinkStartedAt < blinkDuration;
@@ -70,6 +81,25 @@ namespace AUREX.Engine
             rightEyelid = FindChild(head, "Rig_Eyelid_R");
             if (leftEyelid != null) leftEyelidOpenScale = leftEyelid.localScale;
             if (rightEyelid != null) rightEyelidOpenScale = rightEyelid.localScale;
+            if (head != null)
+            {
+                Transform[] all = head.GetComponentsInChildren<Transform>(true);
+                List<Transform> brows = new List<Transform>();
+                for (int i = 0; i < all.Length; i++)
+                    if (all[i] != null && all[i].name.StartsWith("Rig_BrowFiber", StringComparison.Ordinal)) brows.Add(all[i]);
+                browBones = brows.ToArray();
+                browBaseRotations = new Quaternion[browBones.Length];
+                browBasePositions = new Vector3[browBones.Length];
+                for (int i = 0; i < browBones.Length; i++)
+                {
+                    browBaseRotations[i] = browBones[i].localRotation;
+                    browBasePositions[i] = browBones[i].localPosition;
+                }
+                upperLip = FindChild(head, "Rig_Upper_Lip");
+                lowerLip = FindChild(head, "Rig_Lower_Lip");
+                if (upperLip != null) { upperLipBaseScale = upperLip.localScale; upperLipBaseRotation = upperLip.localRotation; }
+                if (lowerLip != null) { lowerLipBaseScale = lowerLip.localScale; lowerLipBasePosition = lowerLip.localPosition; lowerLipBaseRotation = lowerLip.localRotation; }
+            }
             expression = AurexCharacterExpression.Neutral;
             ApplyExpressionTargets(expression, 1f);
             ScheduleNextBlink();
@@ -79,7 +109,8 @@ namespace AUREX.Engine
         public void SetExpression(AurexCharacterExpression value, float expressionIntensity = 1f)
         {
             expression = value;
-            ApplyExpressionTargets(expression, Mathf.Clamp01(expressionIntensity));
+            this.expressionIntensity = Mathf.Clamp01(expressionIntensity);
+            ApplyExpressionTargets(expression, this.expressionIntensity);
         }
 
         public void TriggerBlink()
@@ -122,6 +153,7 @@ namespace AUREX.Engine
 
             if (!HasBlinkShape(Channel.BlinkLeft) || !HasBlinkShape(Channel.BlinkRight))
                 ApplyFallbackBlink(blink);
+            ApplyFallbackExpression();
         }
 
         private void AddBindings(SkinnedMeshRenderer renderer)
@@ -192,6 +224,59 @@ namespace AUREX.Engine
         }
 
         private bool HasBlinkShape(Channel channel)
+        {
+            for (int i = 0; i < shapes.Count; i++)
+                if (shapes[i].channel == channel) return true;
+            return false;
+        }
+
+        private void ApplyFallbackExpression()
+        {
+            float strength = expressionIntensity;
+            if (!HasChannel(Channel.BrowDown) && !HasChannel(Channel.BrowUp))
+            {
+                float browAngle = expression == AurexCharacterExpression.Angry ? 10f
+                    : expression == AurexCharacterExpression.Sad ? -6f : 0f;
+                float browLift = expression == AurexCharacterExpression.Surprised ? 0.010f
+                    : expression == AurexCharacterExpression.Sad ? 0.004f
+                    : expression == AurexCharacterExpression.Angry ? -0.003f : 0f;
+                for (int i = 0; i < browBones.Length; i++)
+                {
+                    if (browBones[i] == null) continue;
+                    float side = i < browBones.Length / 2 ? -1f : 1f;
+                    browBones[i].localRotation = browBaseRotations[i]
+                        * Quaternion.Euler(0f, 0f, side * browAngle * strength);
+                    browBones[i].localPosition = browBasePositions[i] + Vector3.up * (browLift * strength);
+                }
+            }
+
+            if (!HasChannel(Channel.Smile) && !HasChannel(Channel.Frown) && !HasChannel(Channel.JawOpen))
+            {
+                float smile = expression == AurexCharacterExpression.Smile ? 0.10f : 0f;
+                float open = expression == AurexCharacterExpression.Surprised ? 0.014f
+                    : expression == AurexCharacterExpression.Angry ? 0.004f : 0f;
+                float down = expression == AurexCharacterExpression.Sad ? 0.007f : open;
+                if (upperLip != null)
+                {
+                    Vector3 scale = upperLipBaseScale;
+                    scale.x *= 1f + smile * strength;
+                    upperLip.localScale = scale;
+                    upperLip.localRotation = upperLipBaseRotation
+                        * Quaternion.Euler(0f, 0f, expression == AurexCharacterExpression.Angry ? 3f * strength : 0f);
+                }
+                if (lowerLip != null)
+                {
+                    Vector3 scale = lowerLipBaseScale;
+                    scale.x *= 1f + smile * strength;
+                    scale.y *= 1f + (open > 0f ? 0.65f : 0f) * strength;
+                    lowerLip.localScale = scale;
+                    lowerLip.localPosition = lowerLipBasePosition + Vector3.down * (down * strength);
+                    lowerLip.localRotation = lowerLipBaseRotation;
+                }
+            }
+        }
+
+        private bool HasChannel(Channel channel)
         {
             for (int i = 0; i < shapes.Count; i++)
                 if (shapes[i].channel == channel) return true;
