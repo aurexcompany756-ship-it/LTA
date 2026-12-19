@@ -24,6 +24,7 @@ namespace AUREX.Engine
         private AurexCharacterSpeechVisemeDriver speechVisemes;
         private AurexCharacterInjuryMobilityDriver injuryMobility;
         private AurexCharacterDamageResponseDriver damageResponse;
+        private AurexCharacterInjuryLocomotionDriver injuryLocomotion;
 
         private Vector3 externalVelocity;
         private float externalVerticalSpeed;
@@ -49,7 +50,8 @@ namespace AUREX.Engine
             AurexCharacterHandPoseDriver handDriver, AurexCharacterConditionResponseDriver conditionDriver,
             AurexCharacterImpactResponseDriver impactDriver, AurexCharacterEyeFocusDriver eyeDriver,
             AurexCharacterSpeechVisemeDriver speechDriver, AurexCharacterInjuryMobilityDriver injuryDriver,
-            AurexCharacterDamageResponseDriver damageDriver)
+            AurexCharacterDamageResponseDriver damageDriver,
+            AurexCharacterInjuryLocomotionDriver injuryLocomotionDriver)
         {
             playerMotor = motor;
             characterController = controller;
@@ -64,6 +66,7 @@ namespace AUREX.Engine
             speechVisemes = speechDriver != null ? speechDriver : GetComponent<AurexCharacterSpeechVisemeDriver>();
             injuryMobility = injuryDriver != null ? injuryDriver : GetComponent<AurexCharacterInjuryMobilityDriver>();
             damageResponse = damageDriver != null ? damageDriver : GetComponent<AurexCharacterDamageResponseDriver>();
+            injuryLocomotion = injuryLocomotionDriver != null ? injuryLocomotionDriver : GetComponent<AurexCharacterInjuryLocomotionDriver>();
             previousPosition = transform.position;
         }
 
@@ -84,6 +87,11 @@ namespace AUREX.Engine
             hasExternalMovement = false;
             if (footsteps != null) footsteps.UseAutomaticMovementSampling();
             if (balance != null) balance.UseRootMotionSampling();
+        }
+
+        public void SetInjuryPresentationEnabled(bool enabled)
+        {
+            if (injuryLocomotion != null) injuryLocomotion.SetPresentationEnabled(enabled);
         }
 
         public void SetMovementMode(bool sprinting, bool crouching)
@@ -231,6 +239,7 @@ namespace AUREX.Engine
             bool sprinting, bool crouching, bool swimming)
         {
             CurrentVelocity = worldVelocity;
+            if (injuryLocomotion != null) injuryLocomotion.SetMovementVelocity(worldVelocity);
             if (animationSignals != null)
                 animationSignals.SetLocomotion(new Vector3(worldVelocity.x, 0f, worldVelocity.z).magnitude,
                     verticalSpeed, grounded, sprinting, swimming, crouching);
