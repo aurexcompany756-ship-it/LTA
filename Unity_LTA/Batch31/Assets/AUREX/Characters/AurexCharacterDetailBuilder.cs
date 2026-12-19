@@ -145,10 +145,16 @@ namespace AUREX.Engine
             if (impactResponse == null) impactResponse = gameObject.AddComponent<AurexCharacterImpactResponseDriver>();
             impactResponse.Initialize(conditionResponse);
 
-            // Batch 35: persistent item loadout and optional two-hand support grip.
-            AurexCharacterLoadoutDriver loadout = GetComponent<AurexCharacterLoadoutDriver>();
-            if (loadout == null) loadout = gameObject.AddComponent<AurexCharacterLoadoutDriver>();
-            loadout.Initialize(equipment, reach);
+            // Batch 38: coordinated eye focus and speech visemes.
+            AurexCharacterEyeFocusDriver eyeFocus = GetComponent<AurexCharacterEyeFocusDriver>();
+            if (eyeFocus == null) eyeFocus = gameObject.AddComponent<AurexCharacterEyeFocusDriver>();
+            eyeFocus.Initialize(head, presence);
+
+            AurexCharacterSpeechVisemeDriver speechVisemes = GetComponent<AurexCharacterSpeechVisemeDriver>();
+            if (speechVisemes == null) speechVisemes = gameObject.AddComponent<AurexCharacterSpeechVisemeDriver>();
+            speechVisemes.Initialize(head, GetComponentsInChildren<SkinnedMeshRenderer>(true));
+
+
         }
 
         public void SetWeaponGrip(bool equipped, bool aiming)
