@@ -32,6 +32,8 @@ namespace AUREX.Engine
         private bool sprinting;
         private bool crouching;
         private float carryingLoad01;
+        private float leftLegInjury01;
+        private float rightLegInjury01;
         private float impactPulse;
         private Quaternion upperLastFinal;
         private Quaternion upperLastOffset = Quaternion.identity;
@@ -81,6 +83,12 @@ namespace AUREX.Engine
             carryingLoad01 = Mathf.Clamp01(value);
         }
 
+        public void SetLegInjury01(float leftSeverity, float rightSeverity)
+        {
+            leftLegInjury01 = Mathf.Clamp01(leftSeverity);
+            rightLegInjury01 = Mathf.Clamp01(rightSeverity);
+        }
+
         public void TriggerLandingImpact(float verticalImpactSpeed)
         {
             float impact = Mathf.Abs(verticalImpactSpeed);
@@ -111,11 +119,13 @@ namespace AUREX.Engine
             float movementScale = crouching ? 0.55f : (sprinting ? 1.12f : 1f);
             float pitch = localAcceleration.z * accelerationLean * 0.12f * movementScale;
             pitch += carryingLoad01 * carryingLoadLean;
+            pitch += (leftLegInjury01 + rightLegInjury01) * 0.28f;
             pitch += grounded ? Mathf.Clamp(inclinePitch, -slopeLean, slopeLean) * 0.35f : 0f;
             pitch -= impactPulse * 5.5f;
 
             float roll = -localAcceleration.x * accelerationLean * 0.12f * movementScale;
             roll += Mathf.Clamp(turnRate / 150f, -1f, 1f) * turningLean;
+            roll += (rightLegInjury01 - leftLegInjury01) * 2.4f;
             roll += grounded ? Mathf.Clamp(inclineRoll, -slopeLean, slopeLean) * 0.35f : 0f;
             pitch = Mathf.Clamp(pitch, -maximumBodyLean, maximumBodyLean);
             roll = Mathf.Clamp(roll, -maximumBodyLean, maximumBodyLean);
