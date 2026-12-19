@@ -153,6 +153,18 @@ namespace AUREX.Engine
             AurexCharacterSpeechVisemeDriver speechVisemes = GetComponent<AurexCharacterSpeechVisemeDriver>();
             if (speechVisemes == null) speechVisemes = gameObject.AddComponent<AurexCharacterSpeechVisemeDriver>();
             speechVisemes.Initialize(head, GetComponentsInChildren<SkinnedMeshRenderer>(true));
+
+            // Batch 39: physical balance and unified gameplay-to-presentation routing.
+            AurexCharacterBalanceDriver balance = GetComponent<AurexCharacterBalanceDriver>();
+            if (balance == null) balance = gameObject.AddComponent<AurexCharacterBalanceDriver>();
+            balance.Initialize(upperBody, transform);
+            impactResponse.SetBalanceDriver(balance);
+
+            AurexCharacterMotionStateRouter motionRouter = GetComponent<AurexCharacterMotionStateRouter>();
+            if (motionRouter == null) motionRouter = gameObject.AddComponent<AurexCharacterMotionStateRouter>();
+            motionRouter.Initialize(characterAnimator, GetComponent<CharacterController>(), motor,
+                animationSignals, footsteps, balance, presence, handPose, conditionResponse,
+                impactResponse, eyeFocus, speechVisemes);
         }
 
         public void SetWeaponGrip(bool equipped, bool aiming)
