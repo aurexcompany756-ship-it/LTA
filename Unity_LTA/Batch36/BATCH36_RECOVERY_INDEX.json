@@ -14,13 +14,14 @@
     "filename": "LTA_Character_Batch32R_Batch36_Unified_Source_Overlay.zip",
     "bytes": 73741,
     "entries": 67,
-    "sha256": "3d9a9213ef017ad31da8ab1cc7b6c25ba6ae8d2eba63af122f5c0b25f669fa52",
+    "sha256": "42b196367dc0a1c74a032ef445090314ffb65731932fe6180c8d9230ce193307",
     "checksum_sidecar": "LTA_Character_Batch32R_Batch36_Unified_Source_Overlay.zip.sha256",
     "zip_integrity": "PASS",
     "local_recovery_copy": "/mnt/data/recovery/LTA_Character_Batch32R_Batch36_Unified_Source_Overlay.zip",
     "recovery_copy_is_byte_identical": true,
     "binary_hosted_in_repository": false,
-    "source_and_manifest_preserved_in_branch": true
+    "source_and_manifest_preserved_in_branch": true,
+    "local_recovery_copy_is_byte_identical": true
   },
   "source_inventory": {
     "csharp_files": 15,
