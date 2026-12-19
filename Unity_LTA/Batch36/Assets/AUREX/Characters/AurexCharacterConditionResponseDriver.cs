@@ -20,6 +20,9 @@ namespace AUREX.Engine
         private AurexCharacterPresenceDriver presence;
         private AurexCharacterFacialExpressionDriver face;
         private AurexCharacterSurfaceResponseDriver surface;
+        private AurexCharacterHairMotionDriver hair;
+        private AurexCharacterClothMotionDriver cloth;
+        private AurexCharacterHandPoseDriver hands;
         private float stamina = 1f;
         private float health = 1f;
         private float stress;
@@ -36,12 +39,32 @@ namespace AUREX.Engine
 
         public void Initialize(AurexCharacterPresenceDriver presenceDriver,
             AurexCharacterFacialExpressionDriver facialDriver,
-            AurexCharacterSurfaceResponseDriver surfaceDriver)
+            AurexCharacterSurfaceResponseDriver surfaceDriver,
+            AurexCharacterHairMotionDriver hairDriver,
+            AurexCharacterClothMotionDriver clothDriver,
+            AurexCharacterHandPoseDriver handPoseDriver)
         {
             presence = presenceDriver;
             face = facialDriver;
             surface = surfaceDriver;
+            hair = hairDriver;
+            cloth = clothDriver;
+            hands = handPoseDriver;
             ApplyConditionResponse(true);
+        }
+
+        public void SetEnvironmentalState(Vector3 movementVelocity, Vector3 windDirection,
+            float wind01, float wetness01, float dirt01, float snow01, bool isSwimming)
+        {
+            if (hair != null) hair.SetEnvironment(windDirection, wind01, wetness01, isSwimming);
+            if (cloth != null) cloth.SetEnvironment(movementVelocity, windDirection, wind01, wetness01, isSwimming);
+            if (surface != null) surface.SetSurfaceState(wetness01, dirt01, snow01);
+        }
+
+        public void TriggerHairGrooming(int groomingHandIndex, float strength01 = 0.75f)
+        {
+            if (hair != null) hair.TriggerGroomingMotion(strength01, groomingHandIndex == 0 ? -1 : 1);
+            if (hands != null) hands.SetHandPose(groomingHandIndex, AurexCharacterHandPose.Open);
         }
 
         public void SetCondition(float stamina01, float health01, float stress01, float breath01, bool isUnderwater)
