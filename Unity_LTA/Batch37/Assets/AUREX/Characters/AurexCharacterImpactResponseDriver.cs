@@ -26,6 +26,7 @@ namespace AUREX.Engine
         [SerializeField] private AurexCharacterImpactEvent onHardLanding = new AurexCharacterImpactEvent();
 
         private AurexCharacterConditionResponseDriver conditionResponse;
+        private AurexCharacterBalanceDriver balance;
         private float nextAllowedAt;
 
         public void Initialize(AurexCharacterConditionResponseDriver response)
@@ -34,11 +35,17 @@ namespace AUREX.Engine
             if (audioSource == null) audioSource = GetComponent<AudioSource>();
         }
 
+        public void SetBalanceDriver(AurexCharacterBalanceDriver balanceDriver)
+        {
+            balance = balanceDriver;
+        }
+
         public bool ReportLanding(float verticalImpactSpeed)
         {
             float impact = Mathf.Abs(verticalImpactSpeed);
             if (impact < minimumLandingSpeed || Time.time < nextAllowedAt) return false;
             nextAllowedAt = Time.time + eventCooldown;
+            if (balance != null) balance.TriggerLandingImpact(impact);
 
             float severity = Mathf.InverseLerp(minimumLandingSpeed, Mathf.Max(minimumLandingSpeed + 0.01f, hardLandingSpeed), impact);
             float expressionIntensity = Mathf.Lerp(0.25f, 0.9f, severity);
