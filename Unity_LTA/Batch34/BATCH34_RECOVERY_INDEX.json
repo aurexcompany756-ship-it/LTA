@@ -16,14 +16,27 @@
     "All Batch32R reach/gesture systems and Batch33 face/hair/wardrobe/Animator systems retained"
   ],
   "verification": {
-    "python_tests": "25 passed locally",
-    "csharp_structural_check": "10 source files passed delimiter check",
+    "python_tests": "25 passed",
+    "csharp_structural_check": "10 source files passed",
     "unity_meta": "10 files with unique GUIDs",
-    "patch_parse": "git apply --numstat passed",
+    "integration_patch_parse": "git apply --numstat passed",
+    "zip_integrity": "PASS",
+    "sha256": "verified",
+    "recovery_copy": "byte-identical local copy verified",
     "unity_compile": "not run",
     "play_mode": "not run",
     "android_apk": "not built",
     "device_test": "not run"
   },
-  "recovery_warning": "Full Unity project archive, scenes, world assets and imported models are not included or reconstructed."
+  "recovery_warning": "Full Unity project archive, scenes, world assets and imported models are not included or reconstructed.",
+  "overlay_archive": {
+    "filename": "LTA_Character_Batch32R_Batch34_Unified_Source_Overlay.zip",
+    "bytes": 50631,
+    "entries": 46,
+    "sha256": "da1eb86e582a76fbeca4e357bde8baf0d696c7af48de003992418859611cb6c3",
+    "checksum_sidecar": "Unity_LTA/Batch34/LTA_Character_Batch32R_Batch34_Unified_Source_Overlay.zip.sha256",
+    "archive_binary_hosted_in_repo": false,
+    "local_recovery_copy": "/mnt/data/recovery/LTA_Character_Batch32R_Batch34_Unified_Source_Overlay.zip",
+    "reproducible_from_branch_sources": true
+  }
 }
