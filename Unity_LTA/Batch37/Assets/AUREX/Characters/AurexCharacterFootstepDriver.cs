@@ -124,7 +124,6 @@ namespace AUREX.Engine
             if (Physics.Raycast(origin, Vector3.down, out hit, rayStartHeight + rayDistance,
                 groundMask, QueryTriggerInteraction.Ignore))
             {
-                footPosition = hit.point + hit.normal * footSurfaceOffset;
                 profile = ResolveProfile(hit.collider);
                 if (profile != null) surface = profile.surface;
             }
