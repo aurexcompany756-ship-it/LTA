@@ -134,7 +134,7 @@ namespace AUREX.Engine
 
             AurexCharacterConditionResponseDriver conditionResponse = GetComponent<AurexCharacterConditionResponseDriver>();
             if (conditionResponse == null) conditionResponse = gameObject.AddComponent<AurexCharacterConditionResponseDriver>();
-            conditionResponse.Initialize(presence, facial, surfaceResponse);
+            conditionResponse.Initialize(presence, facial, surfaceResponse, hair, clothMotion, handPose);
 
             // Batch 35: persistent item loadout and optional two-hand support grip.
             AurexCharacterLoadoutDriver loadout = GetComponent<AurexCharacterLoadoutDriver>();
