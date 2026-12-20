@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -91,6 +92,39 @@ namespace AUREX.Engine
             hasWeapon = false;
             reloading = false;
             reloadProgress = 0f;
+        }
+
+        public bool RegisterProfile(AurexCharacterWeaponHandlingProfile profile)
+        {
+            if (profile == null || string.IsNullOrEmpty(profile.profileId)) return false;
+            List<AurexCharacterWeaponHandlingProfile> entries = new List<AurexCharacterWeaponHandlingProfile>(
+                profiles ?? new AurexCharacterWeaponHandlingProfile[0]);
+            for (int i = 0; i < entries.Count; i++)
+            {
+                if (entries[i] == null || !string.Equals(entries[i].profileId, profile.profileId, StringComparison.Ordinal))
+                    continue;
+                entries[i] = profile;
+                profiles = entries.ToArray();
+                if (activeProfile != null && string.Equals(activeProfile.profileId, profile.profileId, StringComparison.Ordinal))
+                    SetWeaponProfile(profile, activeWeaponPivot);
+                return true;
+            }
+            entries.Add(profile);
+            profiles = entries.ToArray();
+            return true;
+        }
+
+        public bool UnregisterProfile(string profileId)
+        {
+            if (string.IsNullOrEmpty(profileId) || profiles == null) return false;
+            List<AurexCharacterWeaponHandlingProfile> entries = new List<AurexCharacterWeaponHandlingProfile>(profiles);
+            int removed = entries.RemoveAll(item => item != null
+                && string.Equals(item.profileId, profileId, StringComparison.Ordinal));
+            if (removed <= 0) return false;
+            profiles = entries.ToArray();
+            if (activeProfile != null && string.Equals(activeProfile.profileId, profileId, StringComparison.Ordinal))
+                ClearWeapon();
+            return true;
         }
 
         public bool SetWeaponProfile(string profileId, Transform weaponPivot = null)
@@ -238,7 +272,7 @@ namespace AUREX.Engine
             }
             else if (readyState == AurexCharacterWeaponReadyState.Reloading)
             {
-                support = UsesSupportHand ? AurexCharacterHandPose.Open : AurexCharacterHandPose.Relaxed;
+                support = AurexCharacterHandPose.Open;
                 primary = AurexCharacterHandPose.Grip;
             }
             else if (readyState == AurexCharacterWeaponReadyState.LowReady)
@@ -256,6 +290,26 @@ namespace AUREX.Engine
             int primaryIndex = 1 - supportIndex;
             handPose.SetHandPose(primaryIndex, primary);
             handPose.SetHandPose(supportIndex, UsesSupportHand ? support : AurexCharacterHandPose.Relaxed);
+        }
+
+        private void OnDisable()
+        {
+            if (router != null)
+            {
+                router.SetWeaponAimPivot(null);
+                router.SetAiming(false);
+            }
+            else if (aimPosture != null)
+            {
+                aimPosture.SetWeaponPivot(null);
+                aimPosture.SetAiming(false);
+            }
+            if (restoreHandsWhenCleared && handPose != null)
+            {
+                handPose.SetHandPose(0, AurexCharacterHandPose.Relaxed);
+                handPose.SetHandPose(1, AurexCharacterHandPose.Relaxed);
+            }
+            activeWeaponPivot = null;
         }
 
         private Transform ResolveWeaponPivot(AurexCharacterWeaponHandlingProfile profile)
