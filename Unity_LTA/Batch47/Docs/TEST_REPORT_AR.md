@@ -6,3 +6,5 @@
 - 16/16 integration patches parsed with git apply --numstat.
 - ZIP integrity passed and local recovery copy is byte-identical.
 - Unity Compile, Play Mode, APK and device tests were not run.
+
+- 190 cumulative Python tests passed.
