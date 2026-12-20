@@ -12,9 +12,9 @@
   "parent_branch": "unity-lta-batch44-context-interactions",
   "archive": {
     "filename": "LTA_Character_Batch32R_Batch45_Unified_Source_Overlay.zip",
-    "bytes": 165617,
-    "entries": 139,
-    "sha256": "78a8d7f5ea9ad5a537716e6c0fa06425b08a19fae6a0719150ec515573883e1a",
+    "bytes": 166699,
+    "entries": 141,
+    "sha256": "5ad8b53de9983cbf2c92441267115b06bedf0230ed112acb7797d80388cea362",
     "checksum_sidecar": "Unity_LTA/Batch45/LTA_Character_Batch32R_Batch45_Unified_Source_Overlay.zip.sha256",
     "zip_integrity": "PASS",
     "binary_hosted_in_repository": false,
@@ -26,7 +26,7 @@
     "unity_meta": 30,
     "python_tests": 158,
     "integration_patches": 14,
-    "zip_entries": 139
+    "zip_entries": 141
   },
   "batch45_components": [
     "AurexWorldInteractable",
