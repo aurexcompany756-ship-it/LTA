@@ -39,6 +39,8 @@ namespace AUREX.Engine
         public bool IsSequenceActive => sequenceActive;
         public bool IsActionCommitted => actionCommitted;
         public AurexWorldInteractable ActiveTarget => activeTarget;
+        public AurexCharacterInteractionActionEvent OnSequenceCompleted => onSequenceCompleted;
+        public AurexCharacterInteractionActionEvent OnSequenceCancelled => onSequenceCancelled;
 
         public void Initialize(AurexCharacterContextInteractionDriver contextDriver,
             AurexCharacterMotionStateRouter motionRouter)
