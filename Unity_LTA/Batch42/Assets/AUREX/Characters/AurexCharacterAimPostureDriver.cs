@@ -72,7 +72,15 @@ namespace AUREX.Engine
         }
 
         public void SetAiming(bool value) { aiming = value; }
-        public void SetWeaponPivot(Transform pivot) { weaponPivot = pivot; hasWeaponLast = false; weaponCurrentOffset = Quaternion.identity; }
+        public void SetWeaponPivot(Transform pivot)
+        {
+            if (weaponPivot != null && hasWeaponLast)
+                weaponPivot.localRotation = weaponPivot.localRotation * Quaternion.Inverse(weaponLastOffset);
+            weaponPivot = pivot;
+            hasWeaponLast = false;
+            weaponLastOffset = Quaternion.identity;
+            weaponCurrentOffset = Quaternion.identity;
+        }
         public void SetAimInput(Vector2 input) { aimInput = new Vector3(Mathf.Clamp(input.x, -1f, 1f), Mathf.Clamp(input.y, -1f, 1f), 0f); }
         public void SetMovementState(Vector3 velocity, bool isGrounded) { movementVelocity = velocity; grounded = isGrounded; }
 
