@@ -1,0 +1,17 @@
+{
+  "release": "AUREX DRIVE Batch 07 Integrated",
+  "game": "AUREX DRIVE",
+  "parent_branch": "aurex-drive-batch-06",
+  "features": [
+    "14 vehicle archetypes preserving original seven indexes",
+    "vehicle-specific handling and gear ratios",
+    "Ackermann steering and tyre load sensitivity",
+    "day/night/sunrise/noon/sunset atmosphere",
+    "budgeted dynamic reflection probe",
+    "wet road material response",
+    "adaptive headlights and brake lights"
+  ],
+  "archive_sha256": "bf6b53404327de4746aceee700a9ae8fbfb956a31cb0c1514d9e7d033da98e03",
+  "source_patch": "SOURCE_OVERLAY.patch.xz.b64",
+  "full_project_zip": "Delivered separately in the ChatGPT conversation"
+}
