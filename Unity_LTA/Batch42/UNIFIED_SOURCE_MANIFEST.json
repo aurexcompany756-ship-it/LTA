@@ -1,6 +1,6 @@
 {
   "project": "LTA — Legends Through Adventures",
-  "release": "Cumulative Character Source Overlay — Batch32R through Batch43",
+  "release": "Cumulative Character Source Overlay — Batch32R through Batch44",
   "release_type": "source overlay only; not a complete Unity project and not an APK",
   "unity_target": "6000.7.0f1",
   "platform_priority": [
@@ -8,25 +8,25 @@
     "Windows"
   ],
   "repository": "aurexcompany756-ship-it/LTA",
-  "branch": "unity-lta-batch43-weapon-handling",
+  "branch": "unity-lta-batch44-context-interactions",
   "parent_branch": "unity-lta-batch42-natural-locomotion",
   "archive": {
-    "filename": "LTA_Character_Batch32R_Batch43_Unified_Source_Overlay.zip",
-    "bytes": 146100,
-    "entries": 121,
-    "sha256": "84ff9c712da52a44056fe079d61a2870e183c705b85264c7d3487dbb0aeb38b0",
-    "checksum_sidecar": "Unity_LTA/Batch43/LTA_Character_Batch32R_Batch43_Unified_Source_Overlay.zip.sha256",
+    "filename": "LTA_Character_Batch32R_Batch44_Unified_Source_Overlay.zip",
+    "bytes": 160707,
+    "entries": 130,
+    "sha256": "a3c884683731ca487aaaf927889d63b4c94ac9b6c1c88961c9a44e8f8f5cfc97",
+    "checksum_sidecar": "Unity_LTA/Batch44/LTA_Character_Batch32R_Batch44_Unified_Source_Overlay.zip.sha256",
     "zip_integrity": "PASS",
     "binary_hosted_in_repository": false,
     "reproducible_from_branch_sources": true,
     "recovery_copy_byte_identical": true
   },
   "counts": {
-    "csharp": 27,
-    "unity_meta": 27,
-    "python_tests": 129,
-    "integration_patches": 12,
-    "zip_entries": 121
+    "csharp": 28,
+    "unity_meta": 28,
+    "python_tests": 143,
+    "integration_patches": 13,
+    "zip_entries": 130
   },
   "batch42_components": [
     "AurexCharacterLocomotionPolishDriver",
@@ -61,13 +61,19 @@
     "runtime weapon profile registration and removal",
     "automatic primary loadout profile restore/synchronization during Initialize, Equip and Unequip",
     "weapon pivot resolution, shot recoil routing and reload progress state",
-    "injury- and condition-aware aim stability, grip and reload handling output"
+    "injury- and condition-aware aim stability, grip and reload handling output",
+    "Batch44 contextual interaction profiles for doors, pickups, phones, dialogue, vehicle entry/exit, consoles, sitting, ladders, push objects, inspection and shop counters",
+    "transform or world-point interaction start through the existing reach bridge",
+    "primary and support hand poses, target gaze and optional starting gestures",
+    "interaction phases and progress events for gameplay and UI",
+    "safe completion/cancellation restoring previous hand poses, gaze, reach and movement-interaction state",
+    "runtime interaction profile registration and removal"
   ],
   "verification": {
-    "python_tests": "129 passed",
-    "csharp_structural_check": "27 source files passed brace/preprocessor checks",
-    "unity_meta": "27 unique GUIDs",
-    "integration_patches": "12/12 passed git apply --numstat",
+    "python_tests": "143 passed",
+    "csharp_structural_check": "28 source files passed brace/preprocessor checks",
+    "unity_meta": "28 unique GUIDs",
+    "integration_patches": "13/13 root patches parsed with git apply --numstat",
     "zip_integrity": "PASS",
     "sha256": "verified",
     "recovery_copy": "byte-identical",
@@ -77,8 +83,8 @@
     "device_test": "not run"
   },
   "recovery_warning": "This is a cumulative character source overlay. It does not reconstruct the missing complete Unity world project, production character model, final animation controller, audio assets, final materials, or Android APK.",
-  "source_file_count": 27,
-  "unity_meta_file_count": 27,
+  "source_file_count": 28,
+  "unity_meta_file_count": 28,
   "source_files": [
     "Assets/AUREX/Characters/AurexCharacterAnimationSignalBridge.cs",
     "Assets/AUREX/Characters/AurexCharacterBalanceDriver.cs",
@@ -106,7 +112,8 @@
     "Assets/AUREX/Characters/AurexCharacterSpeechVisemeDriver.cs",
     "Assets/AUREX/Characters/AurexCharacterSurfaceResponseDriver.cs",
     "Assets/AUREX/Characters/AurexCharacterAimPostureDriver.cs",
-    "Unity_LTA/Batch42/Assets/AUREX/Characters/AurexCharacterWeaponHandlingDriver.cs"
+    "Unity_LTA/Batch42/Assets/AUREX/Characters/AurexCharacterWeaponHandlingDriver.cs",
+    "Unity_LTA/Batch44/Assets/AUREX/Characters/AurexCharacterContextInteractionDriver.cs"
   ],
   "meta_files": [
     "Assets/AUREX/Characters/AurexCharacterAnimationSignalBridge.cs.meta",
@@ -135,7 +142,8 @@
     "Assets/AUREX/Characters/AurexCharacterSpeechVisemeDriver.cs.meta",
     "Assets/AUREX/Characters/AurexCharacterSurfaceResponseDriver.cs.meta",
     "Assets/AUREX/Characters/AurexCharacterAimPostureDriver.cs.meta",
-    "Unity_LTA/Batch42/Assets/AUREX/Characters/AurexCharacterWeaponHandlingDriver.cs.meta"
+    "Unity_LTA/Batch42/Assets/AUREX/Characters/AurexCharacterWeaponHandlingDriver.cs.meta",
+    "Unity_LTA/Batch44/Assets/AUREX/Characters/AurexCharacterContextInteractionDriver.cs.meta"
   ],
   "root_integration_patches": [
     "Batch31_Builder_CharacterActions_Integration.patch",
@@ -149,7 +157,8 @@
     "Batch31_Builder_MotionBalance_Integration.patch",
     "Batch31_Builder_NaturalLocomotion_Aim_Integration.patch",
     "Batch31_to_CharacterBatch32_Initialize.patch",
-    "Batch31_Builder_WeaponHandling_Integration.patch"
+    "Batch31_Builder_WeaponHandling_Integration.patch",
+    "Batch31_Builder_ContextInteraction_Integration.patch"
   ],
   "files": [
     "Unity_LTA/Batch43/README_AR.md",
@@ -157,6 +166,15 @@
     "Unity_LTA/Batch43/Patches/Batch31_Builder_WeaponHandling_Integration.patch",
     "Unity_LTA/Batch43/Tests/test_batch_43_weapon_handling.py",
     "Unity_LTA/Batch42/Assets/AUREX/Characters/AurexCharacterWeaponHandlingDriver.cs",
-    "Unity_LTA/Batch42/Assets/AUREX/Characters/AurexCharacterWeaponHandlingDriver.cs.meta"
-  ]
+    "Unity_LTA/Batch42/Assets/AUREX/Characters/AurexCharacterWeaponHandlingDriver.cs.meta",
+    "Unity_LTA/Batch44/README_AR.md",
+    "Unity_LTA/Batch44/Docs/INTEGRATION_NOTES_AR.md",
+    "Unity_LTA/Batch44/Patches/Batch31_Builder_ContextInteraction_Integration.patch",
+    "Unity_LTA/Batch44/Tests/test_batch_44_context_interactions.py",
+    "Unity_LTA/Batch44/Assets/AUREX/Characters/AurexCharacterContextInteractionDriver.cs",
+    "Unity_LTA/Batch44/Assets/AUREX/Characters/AurexCharacterContextInteractionDriver.cs.meta"
+  ],
+  "github_repository": "aurexcompany756-ship-it/LTA",
+  "github_branch": "unity-lta-batch44-context-interactions",
+  "previous_cumulative_branch": "unity-lta-batch43-weapon-handling"
 }
