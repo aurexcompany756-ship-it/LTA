@@ -1,7 +1,7 @@
 # Batch43 integration notes
 
 - Builder ينشئ AurexCharacterWeaponHandlingDriver ويهيئه بعد MotionStateRouter وHandPose وLoadout وAimPosture.
-- أضف Profile لكل itemId في Primary Loadout إذا أردت استدعاء SetWeaponFromPrimaryLoadout. يمكن إضافته وقت التشغيل عبر RegisterProfile وإزالته عبر UnregisterProfile، ويحاول Initialize استعادة ملف السلاح المطابق للتجهيز الأساسي المحفوظ.
+- أضف Profile لكل itemId في Primary Loadout إذا أردت استدعاء SetWeaponFromPrimaryLoadout. يمكن إضافته وقت التشغيل عبر RegisterProfile وإزالته عبر UnregisterProfile، ويحاول Initialize استعادة ملف السلاح المطابق للتجهيز الأساسي المحفوظ. كما يحدّث LoadoutDriver ملف التعامل عند Equip/Unequip في خانة Primary، ويمسح الحالة القديمة عند عدم وجود Profile مطابق.
 - يمكن استدعاء SetWeaponProfile(profileId) لتحديد Profile، أو SetWeaponProfile(profile, pivot) لتمرير Pivot يدويًا.
 - Sidearm افتراضيًا يستخدم يدًا واحدة ما لم تفعّل usesSupportHand. LongGun وHeavy يطلبان اليد الداعمة تلقائيًا.
 - الدعم باليد اليمنى/اليسرى يتحكم به supportHandIndex (0 أو 1)، ويُحتسب مؤشر اليد الأساسية تلقائيًا على أنه اليد الأخرى.
