@@ -210,6 +210,11 @@ namespace AUREX.Engine
             AurexCharacterInteractionOutcomeDriver outcomeDriver = GetComponent<AurexCharacterInteractionOutcomeDriver>();
             if (outcomeDriver == null) outcomeDriver = gameObject.AddComponent<AurexCharacterInteractionOutcomeDriver>();
             outcomeDriver.Initialize(actionBridge, motionRouter, conditionResponse);
+
+            // Batch 49: nearby social awareness, greetings and conversation focus.
+            AurexCharacterSocialAwarenessDriver socialAwareness = GetComponent<AurexCharacterSocialAwarenessDriver>();
+            if (socialAwareness == null) socialAwareness = gameObject.AddComponent<AurexCharacterSocialAwarenessDriver>();
+            socialAwareness.Initialize(motionRouter, conditionResponse, transform, Camera.main);
             interactionSensor.Initialize(contextInteractions, motionRouter, transform, Camera.main, actionBridge);
         }
 
