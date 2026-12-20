@@ -101,8 +101,8 @@ def test_batch44_interaction_driver_has_unique_meta_guid_and_twenty_eight_total_
         match = re.search(r"^guid: ([0-9a-f]{32})$", path.read_text(encoding="utf-8"), re.M)
         assert match, path.name
         guids.append(match.group(1))
-    assert len(metas) == 30
-    assert len(set(guids)) == 30
+    assert len(metas) == 31
+    assert len(set(guids)) == 31
 
 
 def test_interaction_restores_previous_weapon_grip_instead_of_forcing_relaxed_hands():
