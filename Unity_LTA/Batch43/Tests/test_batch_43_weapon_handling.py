@@ -49,8 +49,8 @@ def test_weapon_driver_maps_low_high_aim_and_reload_states_to_hand_poses():
 
 def test_weapon_driver_automatically_requires_support_hand_for_long_and_heavy_profiles():
     source = read("AurexCharacterWeaponHandlingDriver.cs")
-    assert "profile.mode == AurexCharacterWeaponMode.LongGun" in source
-    assert "profile.mode == AurexCharacterWeaponMode.Heavy" in source
+    assert "activeProfile.mode == AurexCharacterWeaponMode.LongGun" in source
+    assert "activeProfile.mode == AurexCharacterWeaponMode.Heavy" in source
     assert "supportHandIndex" in source
     assert "int primaryIndex = 1 - supportIndex" in source
 
@@ -101,6 +101,11 @@ def test_batch43_patch_preserves_weapon_handling_builder_integration():
     for token in ["AurexCharacterWeaponHandlingDriver", "weaponHandling.Initialize",
                   "motionRouter, handPose, loadout, aimPosture"]:
         assert token in patch
+
+
+def test_aim_toggle_cannot_enter_aim_from_stowed_or_during_reload():
+    source = read("AurexCharacterWeaponHandlingDriver.cs")
+    assert "if (!hasWeapon || reloading || readyState == AurexCharacterWeaponReadyState.Stowed) return;" in source
 
 
 def test_all_twenty_seven_character_meta_guids_are_unique():
