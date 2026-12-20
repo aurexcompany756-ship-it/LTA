@@ -1,0 +1,37 @@
+{
+  "release": "AUREX DRIVE Batch 06 Integrated",
+  "game": "AUREX DRIVE",
+  "engine": "AUREX Engine",
+  "unity_target": "6000.7.0f1",
+  "platform_priority": ["Android", "Windows"],
+  "gameplay_scope": "car-only free-roam driving",
+  "parent_release": "AUREX DRIVE Batch 05",
+  "parent_sha256": "75baf7fafc4c759dc1b42b5fa0c630ae2eff0f2e1d980b504876e7c2c83b9cb3",
+  "rollback_archives": [
+    "Batch 01", "Batch 02", "Batch 03", "Batch 04", "Batch 05"
+  ],
+  "features": [
+    "cockpit rear-view mirror with one RenderTexture camera and low-tier fallback",
+    "cockpit instrumentation: speed, gear, tyre temperature, brake temperature, suspension compression",
+    "compass and distance guidance to four free-roam destinations; no turn-by-turn routing claim",
+    "Android-first adaptive quality governor with AUTO/BATTERY/BALANCED/HIGH QUALITY",
+    "live traffic and mirror budget updates when quality preference changes",
+    "visual collision feedback for camera, seated driver and HUD",
+    "keyboard N/Q and touch NAV/QUALITY controls"
+  ],
+  "verification": {
+    "python_source_tests": "289/289 PASS",
+    "batch_06_focused_tests": "31/31 PASS",
+    "csharp_structural_scan": "98 files, 0 delimiter errors",
+    "json_asmdef_parse": "15/15 PASS",
+    "baseline_delta": "196 unchanged / 16 modified / 12 added / 0 deleted",
+    "unity_compile": "NOT RUN",
+    "play_mode": "NOT RUN",
+    "android_apk": "NOT RUN",
+    "windows_player": "NOT RUN",
+    "physical_device": "NOT RUN"
+  },
+  "integrated_archive_sha256": "e76343bad52ececcf28215103456f6ee642b85ccda8e7a58f2ec2234b9f37f4b",
+  "compressed_patch_xz_sha256": "1f8b14cd35c3bff51e3e7615eb42fba02f5073f1ded426269beb6bcc668709e",
+  "baseline_paths_deleted": 0
+}
