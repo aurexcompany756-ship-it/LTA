@@ -1,0 +1,22 @@
+{
+  "release": "AUREX DRIVE Batch 08 Integrated",
+  "archive_sha256": "6c553488f08d8ca262a5f8c7f7f028dda5caea6aa6565763377a2a93e3ca7536",
+  "python_source_tests": "353/353 PASS",
+  "python_subtests": "63/63 PASS",
+  "csharp_files_scanned": 102,
+  "csharp_delimiter_errors": 0,
+  "json_and_asmdef_files_parsed": 19,
+  "json_parse_errors": 0,
+  "baseline_files": 236,
+  "modified": 9,
+  "added": 12,
+  "unchanged": 227,
+  "deleted": 0,
+  "unity_compile": "NOT RUN",
+  "play_mode": "NOT RUN",
+  "android_apk": "NOT RUN",
+  "windows_player": "NOT RUN",
+  "physical_device_tests": "NOT RUN",
+  "github_contains_full_zip": false,
+  "github_contains_source_overlay": false
+}
