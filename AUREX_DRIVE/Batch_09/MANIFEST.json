@@ -1,0 +1,17 @@
+{
+  "release": "AUREX DRIVE Batch 09 Integrated",
+  "parent_branch": "aurex-drive-batch-08",
+  "platforms": [
+    "Android",
+    "Windows"
+  ],
+  "features": [
+    "spatial deterministic eight-biome region selector",
+    "district terrain and building palettes",
+    "off-road surface response by district",
+    "low-cost district landmarks"
+  ],
+  "full_archive_sha256": "bc4365b10fc0b19e387a361285216b988a802e91283c1f2e5d8235cd8066f91a",
+  "archive_delivered_in_conversation": true,
+  "github_branch_contains_release_metadata_only": true
+}
