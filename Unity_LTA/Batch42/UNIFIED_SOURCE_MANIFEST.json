@@ -12,9 +12,9 @@
   "parent_branch": "unity-lta-batch46-interaction-action-events",
   "archive": {
     "filename": "LTA_Character_Batch32R_Batch47_Unified_Source_Overlay.zip",
-    "bytes": 180845,
+    "bytes": 181123,
     "entries": 156,
-    "sha256": "ec6e57de2b9dfdae4e1d916eb76bc78f936ff0c1d13c1459dcd1efc85233fb74",
+    "sha256": "d26dd1d1dcf176812d9d4e3796efdaed4596aa4e60d61caae59e06d377420383",
     "checksum_sidecar": "Unity_LTA/Batch47/LTA_Character_Batch32R_Batch47_Unified_Source_Overlay.zip.sha256",
     "zip_integrity": "PASS",
     "binary_hosted_in_repository": false,
@@ -24,7 +24,7 @@
   "counts": {
     "csharp": 31,
     "unity_meta": 31,
-    "python_tests": 189,
+    "python_tests": 190,
     "integration_patches": 16,
     "zip_entries": 156
   },
@@ -89,7 +89,7 @@
     "reserved and reservation-released events support UI/world feedback; multiplayer replication remains an external authoritative service"
   ],
   "verification": {
-    "python_tests": "189 passed",
+    "python_tests": "190 passed",
     "csharp_structural_check": "31 source files passed brace/preprocessor checks",
     "unity_meta": "31 unique GUIDs",
     "integration_patches": "16/16 root patches parsed with git apply --numstat",
