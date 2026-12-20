@@ -87,6 +87,7 @@ namespace AUREX.Engine
         private AurexCharacterReachDriver reach;
         private AurexCharacterHandPoseDriver handPose;
         private AurexCharacterBalanceDriver balance;
+        private AurexCharacterWeaponHandlingDriver weaponHandling;
         private AurexCharacterLoadoutSlot twoHandSlot;
         private bool hasTwoHandSlot;
         private bool suppressSave;
@@ -106,6 +107,11 @@ namespace AUREX.Engine
         {
             balance = driver;
             UpdateCarriedLoad();
+        }
+
+        public void SetWeaponHandlingDriver(AurexCharacterWeaponHandlingDriver driver)
+        {
+            weaponHandling = driver;
         }
 
         public void SetHandPoseDriver(AurexCharacterHandPoseDriver driver)
@@ -181,6 +187,8 @@ namespace AUREX.Engine
             }
 
             UpdateCarriedLoad();
+            if (slot == AurexCharacterLoadoutSlot.Primary && weaponHandling != null)
+                weaponHandling.SetWeaponFromPrimaryLoadout();
             SaveWhenAllowed();
             return true;
         }
@@ -204,6 +212,8 @@ namespace AUREX.Engine
             instances.Remove(slot);
             equippedIds.Remove(slot);
             UpdateCarriedLoad();
+            if (slot == AurexCharacterLoadoutSlot.Primary && weaponHandling != null)
+                weaponHandling.SetWeaponFromPrimaryLoadout();
             if (handPose != null)
             {
                 if (slot == AurexCharacterLoadoutSlot.Primary) handPose.SetHandPose(1, AurexCharacterHandPose.Relaxed);
