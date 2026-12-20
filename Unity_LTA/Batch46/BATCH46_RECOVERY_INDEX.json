@@ -1,0 +1,62 @@
+{
+  "project": "LTA — Legends Through Adventures",
+  "release": "Cumulative Character Source Overlay — Batch32R through Batch46",
+  "release_type": "source overlay only; not a complete Unity project or APK",
+  "unity_target": "6000.7.0f1",
+  "platform_priority": [
+    "Android",
+    "Windows"
+  ],
+  "repository": "aurexcompany756-ship-it/LTA",
+  "branch": "unity-lta-batch46-interaction-action-events",
+  "parent_branch": "unity-lta-batch45-world-interaction-sensing",
+  "archive": {
+    "filename": "LTA_Character_Batch32R_Batch46_Unified_Source_Overlay.zip",
+    "bytes": 174825,
+    "entries": 150,
+    "sha256": "78c114186b90cd51a82e6777b7a2dd8d3a1257a0d50757ef66d5d7c39a635112",
+    "checksum_sidecar": "Unity_LTA/Batch46/LTA_Character_Batch32R_Batch46_Unified_Source_Overlay.zip.sha256",
+    "zip_integrity": "PASS",
+    "binary_hosted_in_repository": false,
+    "reproducible_from_branch_sources": true,
+    "recovery_copy_byte_identical": true
+  },
+  "counts": {
+    "csharp": 31,
+    "unity_meta": 31,
+    "python_tests": 173,
+    "integration_patches": 15,
+    "zip_entries": 150
+  },
+  "batch46_components": [
+    "AurexCharacterInteractionActionBridge"
+  ],
+  "modified_components": [
+    "AurexWorldInteractable",
+    "AurexCharacterInteractionSensorDriver",
+    "AurexCharacterDetailBuilder"
+  ],
+  "features": [
+    "animation event for hand reach/contact",
+    "one-shot action commit event",
+    "progress forwarding to contextual interaction and UI",
+    "explicit complete and cancel events",
+    "world object callbacks for commit/complete/cancel",
+    "optional timed fallback when clips lack authored events",
+    "sensor-to-action bridge routing with rollback on failed bridge begin"
+  ],
+  "verification": {
+    "python_tests": "173 passed",
+    "csharp_structural_check": "31 source files passed brace/preprocessor checks",
+    "unity_meta": "31 unique GUIDs",
+    "integration_patches": "15/15 root patches parsed with git apply --numstat",
+    "zip_integrity": "PASS",
+    "sha256": "verified",
+    "recovery_copy": "byte-identical",
+    "unity_compile": "not run",
+    "play_mode": "not run",
+    "android_apk": "not built",
+    "device_test": "not run"
+  },
+  "recovery_warning": "Character source overlay only. It is not the complete Unity game project and does not include production animation clips, scenes, world prefabs, final character model, full audio/material assets or APK."
+}
