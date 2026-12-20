@@ -108,6 +108,26 @@ def test_aim_toggle_cannot_enter_aim_from_stowed_or_during_reload():
     assert "if (!hasWeapon || reloading || readyState == AurexCharacterWeaponReadyState.Stowed) return;" in source
 
 
+
+def test_weapon_driver_supports_runtime_profile_registration_and_removal():
+    source = read("AurexCharacterWeaponHandlingDriver.cs")
+    for token in ["RegisterProfile(", "UnregisterProfile(", "entries.ToArray()",
+                  "activeProfile.profileId", "ClearWeapon()"]:
+        assert token in source
+
+
+def test_weapon_driver_restores_saved_primary_loadout_profile_during_initialize():
+    source = read("AurexCharacterWeaponHandlingDriver.cs")
+    initialize = source[source.index("public void Initialize("):source.index("public bool RegisterProfile(")]
+    assert "SetWeaponFromPrimaryLoadout()" in initialize
+
+
+def test_weapon_driver_reapplies_weapon_state_after_component_reenable():
+    source = read("AurexCharacterWeaponHandlingDriver.cs")
+    assert "private void OnEnable()" in source
+    assert "router.SetWeaponAimPivot(activeWeaponPivot)" in source
+    assert "ApplyHandPoses();" in source
+
 def test_all_twenty_seven_character_meta_guids_are_unique():
     metas = list(CHAR.glob("*.cs.meta"))
     guids = []
