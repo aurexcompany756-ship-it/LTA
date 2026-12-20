@@ -24,6 +24,9 @@ namespace AUREX.Engine
         [SerializeField] private AurexWorldInteractableEvent onFocused = new AurexWorldInteractableEvent();
         [SerializeField] private AurexWorldInteractableEvent onUnfocused = new AurexWorldInteractableEvent();
         [SerializeField] private AurexWorldInteractableEvent onInteractionRequested = new AurexWorldInteractableEvent();
+        [SerializeField] private AurexWorldInteractableEvent onActionCommitted = new AurexWorldInteractableEvent();
+        [SerializeField] private AurexWorldInteractableEvent onCompleted = new AurexWorldInteractableEvent();
+        [SerializeField] private AurexWorldInteractableEvent onCancelled = new AurexWorldInteractableEvent();
 
         public string InteractionId => interactionId;
         public AurexCharacterInteractionType InteractionType => interactionType;
@@ -68,6 +71,21 @@ namespace AUREX.Engine
         public void NotifyInteractionRequested()
         {
             onInteractionRequested.Invoke(this);
+        }
+
+        public void NotifyActionCommitted()
+        {
+            onActionCommitted.Invoke(this);
+        }
+
+        public void NotifyCompleted()
+        {
+            onCompleted.Invoke(this);
+        }
+
+        public void NotifyCancelled()
+        {
+            onCancelled.Invoke(this);
         }
     }
 
