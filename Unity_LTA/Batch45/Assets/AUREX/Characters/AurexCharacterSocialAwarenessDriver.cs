@@ -123,6 +123,7 @@ namespace AUREX.Engine
                 if (profiles[i] != null && !string.Equals(profiles[i].profileId, profileId, StringComparison.Ordinal))
                     reduced[index++] = profiles[i];
             profiles = reduced;
+            nextAllowedTimes = new float[0];
             ResizeCooldowns();
             if (activeProfile != null && string.Equals(activeProfile.profileId, profileId, StringComparison.Ordinal))
                 FinishReaction();
