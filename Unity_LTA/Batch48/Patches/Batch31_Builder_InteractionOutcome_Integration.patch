@@ -1,0 +1,8 @@
+--- a/Unity_LTA/Batch31/Assets/AUREX/Characters/AurexCharacterDetailBuilder.cs
++++ b/Unity_LTA/Batch31/Assets/AUREX/Characters/AurexCharacterDetailBuilder.cs
+@@ -1,1 +1,5 @@
+             actionBridge.Initialize(contextInteractions, motionRouter);
++
++            AurexCharacterInteractionOutcomeDriver outcomeDriver = GetComponent<AurexCharacterInteractionOutcomeDriver>();
++            if (outcomeDriver == null) outcomeDriver = gameObject.AddComponent<AurexCharacterInteractionOutcomeDriver>();
++            outcomeDriver.Initialize(actionBridge, motionRouter, conditionResponse);
