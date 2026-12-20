@@ -88,6 +88,7 @@ namespace AUREX.Engine
             handPose = handPoseDriver != null ? handPoseDriver : GetComponent<AurexCharacterHandPoseDriver>();
             loadout = loadoutDriver != null ? loadoutDriver : GetComponent<AurexCharacterLoadoutDriver>();
             aimPosture = aimPostureDriver != null ? aimPostureDriver : GetComponent<AurexCharacterAimPostureDriver>();
+            if (loadout != null) loadout.SetWeaponHandlingDriver(this);
             readyState = AurexCharacterWeaponReadyState.Stowed;
             hasWeapon = false;
             reloading = false;
@@ -164,8 +165,14 @@ namespace AUREX.Engine
         {
             if (loadout == null) return false;
             string itemId = loadout.GetEquippedItemId(AurexCharacterLoadoutSlot.Primary);
-            if (string.IsNullOrEmpty(itemId)) return false;
-            return SetWeaponProfile(itemId);
+            if (string.IsNullOrEmpty(itemId))
+            {
+                if (hasWeapon) ClearWeapon();
+                return false;
+            }
+            if (SetWeaponProfile(itemId)) return true;
+            if (hasWeapon) ClearWeapon();
+            return false;
         }
 
         public void ClearWeapon()
