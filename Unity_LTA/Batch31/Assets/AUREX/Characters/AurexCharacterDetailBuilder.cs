@@ -188,6 +188,11 @@ namespace AUREX.Engine
                 animationSignals, footsteps, balance, presence, handPose, conditionResponse,
                 impactResponse, eyeFocus, speechVisemes, injuryMobility, damageResponse,
                 injuryLocomotion, locomotionPolish, aimPosture);
+
+            // Batch 43: loadout-aware weapon handling, support grip, ready/reload states and recoil.
+            AurexCharacterWeaponHandlingDriver weaponHandling = GetComponent<AurexCharacterWeaponHandlingDriver>();
+            if (weaponHandling == null) weaponHandling = gameObject.AddComponent<AurexCharacterWeaponHandlingDriver>();
+            weaponHandling.Initialize(motionRouter, handPose, loadout, aimPosture);
         }
 
         public void SetWeaponGrip(bool equipped, bool aiming)
