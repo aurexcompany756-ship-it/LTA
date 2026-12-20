@@ -1,0 +1,64 @@
+{
+  "project": "LTA — Legends Through Adventures",
+  "release": "Cumulative Character Source Overlay — Batch32R through Batch45",
+  "release_type": "source overlay only; not a complete Unity project and not an APK",
+  "unity_target": "6000.7.0f1",
+  "platform_priority": [
+    "Android",
+    "Windows"
+  ],
+  "repository": "aurexcompany756-ship-it/LTA",
+  "branch": "unity-lta-batch45-world-interaction-sensing",
+  "parent_branch": "unity-lta-batch44-context-interactions",
+  "archive": {
+    "filename": "LTA_Character_Batch32R_Batch45_Unified_Source_Overlay.zip",
+    "bytes": 165617,
+    "entries": 139,
+    "sha256": "78a8d7f5ea9ad5a537716e6c0fa06425b08a19fae6a0719150ec515573883e1a",
+    "checksum_sidecar": "Unity_LTA/Batch45/LTA_Character_Batch32R_Batch45_Unified_Source_Overlay.zip.sha256",
+    "zip_integrity": "PASS",
+    "binary_hosted_in_repository": false,
+    "reproducible_from_branch_sources": true,
+    "recovery_copy_byte_identical": true
+  },
+  "counts": {
+    "csharp": 30,
+    "unity_meta": 30,
+    "python_tests": 158,
+    "integration_patches": 14,
+    "zip_entries": 139
+  },
+  "batch45_components": [
+    "AurexWorldInteractable",
+    "AurexCharacterInteractionSensorDriver"
+  ],
+  "updated_dependencies": [
+    "AurexCharacterContextInteractionDriver",
+    "AurexCharacterMotionStateRouter",
+    "AurexCharacterDetailBuilder.Initialize"
+  ],
+  "features": [
+    "runtime interaction profile registration and removal",
+    "world interactable component with per-object interaction ID, display prompt, priority, range, view-angle and independent focus/reach anchors",
+    "non-allocating nearby interaction scan using OverlapSphereNonAlloc and reusable raycast/overlap buffers",
+    "duplicate collider elimination for world objects with multiple colliders",
+    "target score using distance, view direction, priority and line-of-sight obstruction checks",
+    "gaze and HUD prompt updates on focus changes",
+    "explicit input request starts the matching Batch44 interaction profile",
+    "sensor suppresses fresh interactions when an existing contextual interaction is busy"
+  ],
+  "verification": {
+    "python_tests": "158 passed",
+    "csharp_structural_check": "30 source files passed brace/preprocessor checks",
+    "unity_meta": "30 unique GUIDs",
+    "integration_patches": "14/14 root patches parsed with git apply --numstat",
+    "zip_integrity": "PASS",
+    "sha256": "verified",
+    "recovery_copy": "byte-identical",
+    "unity_compile": "not run",
+    "play_mode": "not run",
+    "android_apk": "not built",
+    "device_test": "not run"
+  },
+  "recovery_warning": "This is a character source overlay, not the full game project. World scenes, production character assets, prefabs, full gameplay action scripts, final materials, audio and APK are not included."
+}
