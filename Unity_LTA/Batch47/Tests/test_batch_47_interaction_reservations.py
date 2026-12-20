@@ -85,6 +85,14 @@ def test_action_bridge_cancels_immediately_when_target_becomes_unavailable():
     assert "CancelSequence()" in update
 
 
+def test_action_bridge_has_a_hard_timeout_to_prevent_stuck_reservations():
+    source = read("AurexCharacterInteractionActionBridge.cs")
+    update = source[source.index("private void Update()"):source.index("private void SetProgress")]
+    assert "maximumSequenceDurationSeconds" in update
+    assert "elapsed += Time.deltaTime" in update
+    assert "CancelSequence()" in update
+
+
 def test_action_bridge_releases_reservation_during_sequence_reset():
     source = read("AurexCharacterInteractionActionBridge.cs")
     reset = source[source.index("private void ResetSequence"):source.index("private void OnDisable")]
