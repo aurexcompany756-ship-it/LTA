@@ -25,6 +25,8 @@ namespace AUREX.Engine
         private AurexCharacterInjuryMobilityDriver injuryMobility;
         private AurexCharacterDamageResponseDriver damageResponse;
         private AurexCharacterInjuryLocomotionDriver injuryLocomotion;
+        private AurexCharacterLocomotionPolishDriver locomotionPolish;
+        private AurexCharacterAimPostureDriver aimPosture;
 
         private Vector3 externalVelocity;
         private float externalVerticalSpeed;
@@ -43,6 +45,7 @@ namespace AUREX.Engine
         public float CurrentSprintFactor => injuryMobility != null ? injuryMobility.SprintFactor : 1f;
         public float CurrentGripFactor => injuryMobility != null ? injuryMobility.GripFactor : 1f;
         public float CurrentAimFactor => injuryMobility != null ? injuryMobility.AimFactor : 1f;
+        public float CurrentAimStabilityFactor => CurrentAimFactor * (aimPosture != null ? aimPosture.AimStability01 : 1f);
 
         public void Initialize(Animator animator, CharacterController controller, AurexPlayerMotor motor,
             AurexCharacterAnimationSignalBridge animationBridge, AurexCharacterFootstepDriver footstepDriver,
@@ -51,7 +54,9 @@ namespace AUREX.Engine
             AurexCharacterImpactResponseDriver impactDriver, AurexCharacterEyeFocusDriver eyeDriver,
             AurexCharacterSpeechVisemeDriver speechDriver, AurexCharacterInjuryMobilityDriver injuryDriver,
             AurexCharacterDamageResponseDriver damageDriver,
-            AurexCharacterInjuryLocomotionDriver injuryLocomotionDriver)
+            AurexCharacterInjuryLocomotionDriver injuryLocomotionDriver,
+            AurexCharacterLocomotionPolishDriver locomotionPolishDriver,
+            AurexCharacterAimPostureDriver aimPostureDriver)
         {
             playerMotor = motor;
             characterController = controller;
@@ -67,7 +72,10 @@ namespace AUREX.Engine
             injuryMobility = injuryDriver != null ? injuryDriver : GetComponent<AurexCharacterInjuryMobilityDriver>();
             damageResponse = damageDriver != null ? damageDriver : GetComponent<AurexCharacterDamageResponseDriver>();
             injuryLocomotion = injuryLocomotionDriver != null ? injuryLocomotionDriver : GetComponent<AurexCharacterInjuryLocomotionDriver>();
+            locomotionPolish = locomotionPolishDriver != null ? locomotionPolishDriver : GetComponent<AurexCharacterLocomotionPolishDriver>();
+            aimPosture = aimPostureDriver != null ? aimPostureDriver : GetComponent<AurexCharacterAimPostureDriver>();
             previousPosition = transform.position;
+            RefreshAimInjuryFactors();
         }
 
         public void SetLocomotionState(Vector3 worldVelocity, float verticalSpeed, bool grounded,
@@ -87,6 +95,7 @@ namespace AUREX.Engine
             hasExternalMovement = false;
             if (footsteps != null) footsteps.UseAutomaticMovementSampling();
             if (balance != null) balance.UseRootMotionSampling();
+            if (locomotionPolish != null) locomotionPolish.UseRootMotionSampling();
         }
 
         public void SetInjuryPresentationEnabled(bool enabled)
@@ -104,6 +113,8 @@ namespace AUREX.Engine
         {
             aiming = value;
             if (animationSignals != null) animationSignals.SetAiming(value);
+            if (aimPosture != null) aimPosture.SetAiming(value);
+            if (locomotionPolish != null) locomotionPolish.SetAiming(value);
         }
 
         public void SetInteracting(bool value)
@@ -111,6 +122,7 @@ namespace AUREX.Engine
             interacting = value;
             if (animationSignals != null) animationSignals.SetInteractionState(value);
             if (presence != null) presence.SetReachBusy(value);
+            if (locomotionPolish != null) locomotionPolish.SetInteracting(value);
         }
 
         public void PlayGesture(AurexCharacterGesture gesture, int preferredArm = 1, float durationSeconds = -1f)
@@ -165,6 +177,8 @@ namespace AUREX.Engine
         {
             if (conditionResponse != null)
                 conditionResponse.SetCondition(stamina01, health01, stress01, breath01, underwater);
+            if (aimPosture != null) aimPosture.SetCondition(stamina01, stress01, breath01);
+            RefreshAimInjuryFactors();
         }
 
         public void SetEnvironment(Vector3 movementVelocity, Vector3 windDirection, float wind01,
@@ -173,6 +187,21 @@ namespace AUREX.Engine
             if (conditionResponse != null)
                 conditionResponse.SetEnvironmentalState(movementVelocity, windDirection, wind01,
                     wetness01, dirt01, snow01, swimming);
+        }
+
+        public void SetAimInput(Vector2 input)
+        {
+            if (aimPosture != null) aimPosture.SetAimInput(input);
+        }
+
+        public void SetWeaponAimPivot(Transform weaponPivot)
+        {
+            if (aimPosture != null) aimPosture.SetWeaponPivot(weaponPivot);
+        }
+
+        public void ReportShotRecoil(float strength01, Vector3 localKickDirection)
+        {
+            if (aimPosture != null) aimPosture.ApplyShotRecoil(strength01, localKickDirection);
         }
 
         public void SetGroundNormal(Vector3 normal)
@@ -195,16 +224,19 @@ namespace AUREX.Engine
         public void SetInjury(AurexCharacterInjuryZone zone, float severity01)
         {
             if (injuryMobility != null) injuryMobility.SetInjury(zone, severity01);
+            RefreshAimInjuryFactors();
         }
 
         public void AddInjury(AurexCharacterInjuryZone zone, float amount01)
         {
             if (injuryMobility != null) injuryMobility.AddInjury(zone, amount01);
+            RefreshAimInjuryFactors();
         }
 
         public void HealInjury(AurexCharacterInjuryZone zone, float amount01)
         {
             if (injuryMobility != null) injuryMobility.Heal(zone, amount01);
+            RefreshAimInjuryFactors();
         }
 
         public void SetRestingForInjuryRecovery(bool resting)
@@ -235,11 +267,20 @@ namespace AUREX.Engine
             ApplyMovement(velocity, velocity.y, grounded, externalSprinting, externalCrouching, swimming);
         }
 
+        private void RefreshAimInjuryFactors()
+        {
+            if (aimPosture != null)
+                aimPosture.SetInjuryFactors(CurrentAimFactor, CurrentGripFactor);
+        }
+
         private void ApplyMovement(Vector3 worldVelocity, float verticalSpeed, bool grounded,
             bool sprinting, bool crouching, bool swimming)
         {
             CurrentVelocity = worldVelocity;
             if (injuryLocomotion != null) injuryLocomotion.SetMovementVelocity(worldVelocity);
+            if (locomotionPolish != null)
+                locomotionPolish.SetMovementState(worldVelocity, grounded, sprinting, crouching, swimming);
+            if (aimPosture != null) aimPosture.SetMovementState(worldVelocity, grounded);
             if (animationSignals != null)
                 animationSignals.SetLocomotion(new Vector3(worldVelocity.x, 0f, worldVelocity.z).magnitude,
                     verticalSpeed, grounded, sprinting, swimming, crouching);
