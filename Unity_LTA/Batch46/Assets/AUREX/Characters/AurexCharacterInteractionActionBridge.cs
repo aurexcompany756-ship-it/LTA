@@ -23,6 +23,7 @@ namespace AUREX.Engine
         [SerializeField, Min(0.01f)] private float fallbackActionCommitDelay = 0.28f;
         [SerializeField, Min(0.05f)] private float fallbackCompleteDelay = 1.15f;
         [SerializeField, Min(0.5f)] private float reservationLeaseSeconds = 4f;
+        [SerializeField, Min(1f)] private float maximumSequenceDurationSeconds = 12f;
         [SerializeField] private AurexCharacterInteractionActionEvent onSequenceStarted = new AurexCharacterInteractionActionEvent();
         [SerializeField] private AurexCharacterInteractionActionEvent onActionCommitted = new AurexCharacterInteractionActionEvent();
         [SerializeField] private AurexCharacterInteractionActionEvent onSequenceCompleted = new AurexCharacterInteractionActionEvent();
@@ -143,6 +144,12 @@ namespace AUREX.Engine
         private void Update()
         {
             if (!sequenceActive) return;
+            elapsed += Time.deltaTime;
+            if (elapsed >= Mathf.Max(1f, maximumSequenceDurationSeconds))
+            {
+                CancelSequence();
+                return;
+            }
             if (activeTarget == null || !activeTarget.IsAvailable
                 || !activeTarget.RefreshReservation(transform, reservationLeaseSeconds))
             {
@@ -150,7 +157,6 @@ namespace AUREX.Engine
                 return;
             }
             if (useAnimationEvents || !autoAdvanceWhenEventsAreDisabled) return;
-            elapsed += Time.deltaTime;
             if (!actionCommitted && elapsed >= fallbackActionCommitDelay) CommitAction();
             if (sequenceActive && elapsed >= Mathf.Max(fallbackCompleteDelay, fallbackActionCommitDelay + 0.02f))
                 CompleteSequence();
