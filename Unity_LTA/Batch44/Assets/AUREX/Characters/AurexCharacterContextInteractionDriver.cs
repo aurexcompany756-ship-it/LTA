@@ -65,6 +65,9 @@ namespace AUREX.Engine
         private Transform activeTarget;
         private bool hasWorldPoint;
         private Vector3 activeWorldPoint;
+        private AurexCharacterHandPose previousLeftHandPose = AurexCharacterHandPose.Relaxed;
+        private AurexCharacterHandPose previousRightHandPose = AurexCharacterHandPose.Relaxed;
+        private bool hasSavedHandPoses;
 
         public bool IsBusy => activeProfile != null && phase != AurexCharacterInteractionPhase.Completed
             && phase != AurexCharacterInteractionPhase.Cancelled && phase != AurexCharacterInteractionPhase.Idle;
@@ -227,6 +230,7 @@ namespace AUREX.Engine
             }
             if (!reachStarted) return false;
 
+            SaveCurrentHandPoses();
             activeProfile = profile;
             activeTarget = target;
             activeWorldPoint = worldPoint;
@@ -264,11 +268,20 @@ namespace AUREX.Engine
             }
         }
 
+        private void SaveCurrentHandPoses()
+        {
+            if (handPose == null) return;
+            previousLeftHandPose = handPose.GetHandPose(0);
+            previousRightHandPose = handPose.GetHandPose(1);
+            hasSavedHandPoses = true;
+        }
+
         private void RestoreHands()
         {
-            if (!restoreHandsOnFinish || handPose == null) return;
-            handPose.SetHandPose(0, AurexCharacterHandPose.Relaxed);
-            handPose.SetHandPose(1, AurexCharacterHandPose.Relaxed);
+            if (!restoreHandsOnFinish || handPose == null || !hasSavedHandPoses) return;
+            handPose.SetHandPose(0, previousLeftHandPose);
+            handPose.SetHandPose(1, previousRightHandPose);
+            hasSavedHandPoses = false;
         }
 
         private void SetPhase(AurexCharacterInteractionPhase next)
