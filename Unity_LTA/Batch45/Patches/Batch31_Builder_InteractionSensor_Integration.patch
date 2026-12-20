@@ -1,0 +1,8 @@
+--- a/Unity_LTA/Batch31/Assets/AUREX/Characters/AurexCharacterDetailBuilder.cs
++++ b/Unity_LTA/Batch31/Assets/AUREX/Characters/AurexCharacterDetailBuilder.cs
+@@ -1,1 +1,5 @@
+             contextInteractions.Initialize(motionRouter, interactionBridge, handPose);
++
++            AurexCharacterInteractionSensorDriver interactionSensor = GetComponent<AurexCharacterInteractionSensorDriver>();
++            if (interactionSensor == null) interactionSensor = gameObject.AddComponent<AurexCharacterInteractionSensorDriver>();
++            interactionSensor.Initialize(contextInteractions, motionRouter, transform, Camera.main);
