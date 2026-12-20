@@ -1,0 +1,8 @@
+--- a/Unity_LTA/Batch31/Assets/AUREX/Characters/AurexCharacterDetailBuilder.cs
++++ b/Unity_LTA/Batch31/Assets/AUREX/Characters/AurexCharacterDetailBuilder.cs
+@@ -1 +1,4 @@
+             weaponHandling.Initialize(motionRouter, handPose, loadout, aimPosture);
++
++            AurexCharacterContextInteractionDriver contextInteractions = GetComponent<AurexCharacterContextInteractionDriver>();
++            if (contextInteractions == null) contextInteractions = gameObject.AddComponent<AurexCharacterContextInteractionDriver>();
++            contextInteractions.Initialize(motionRouter, interactionBridge, handPose);
