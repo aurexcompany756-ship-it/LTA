@@ -205,6 +205,11 @@ namespace AUREX.Engine
             AurexCharacterInteractionActionBridge actionBridge = GetComponent<AurexCharacterInteractionActionBridge>();
             if (actionBridge == null) actionBridge = gameObject.AddComponent<AurexCharacterInteractionActionBridge>();
             actionBridge.Initialize(contextInteractions, motionRouter);
+
+            // Batch 48: profile-specific reaction to successful, blocked or cancelled interactions.
+            AurexCharacterInteractionOutcomeDriver outcomeDriver = GetComponent<AurexCharacterInteractionOutcomeDriver>();
+            if (outcomeDriver == null) outcomeDriver = gameObject.AddComponent<AurexCharacterInteractionOutcomeDriver>();
+            outcomeDriver.Initialize(actionBridge, motionRouter, conditionResponse);
             interactionSensor.Initialize(contextInteractions, motionRouter, transform, Camera.main, actionBridge);
         }
 
