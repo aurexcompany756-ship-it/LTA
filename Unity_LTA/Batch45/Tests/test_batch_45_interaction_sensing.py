@@ -114,5 +114,5 @@ def test_all_thirty_character_meta_guids_are_unique():
         match = re.search(r"^guid: ([0-9a-f]{32})$", path.read_text(encoding="utf-8"), re.M)
         assert match, path.name
         guids.append(match.group(1))
-    assert len(metas) == 31
-    assert len(set(guids)) == 31
+    assert len(metas) == 32
+    assert len(set(guids)) == 32
