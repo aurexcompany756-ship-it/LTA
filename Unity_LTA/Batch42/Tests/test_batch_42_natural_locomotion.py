@@ -101,8 +101,8 @@ def test_all_twenty_six_character_meta_guids_are_unique():
         match = re.search(r"^guid: ([0-9a-f]{32})$", path.read_text(encoding="utf-8"), re.M)
         assert match, path.name
         guids.append(match.group(1))
-    assert len(metas) == 28
-    assert len(set(guids)) == 28
+    assert len(metas) == 30
+    assert len(set(guids)) == 30
 
 def test_batch42_layers_use_separate_optional_rig_targets_to_avoid_pose_conflicts():
     locomotion = read("AurexCharacterLocomotionPolishDriver.cs")
