@@ -103,6 +103,16 @@ namespace AUREX.Engine
             if (injuryLocomotion != null) injuryLocomotion.SetPresentationEnabled(enabled);
         }
 
+        public void SetTurnInput(float signedTurn01)
+        {
+            if (locomotionPolish != null) locomotionPolish.SetTurnInput(signedTurn01);
+        }
+
+        public void ReportStopImpulse(float strength01)
+        {
+            if (locomotionPolish != null) locomotionPolish.ReportStopImpulse(strength01);
+        }
+
         public void SetMovementMode(bool sprinting, bool crouching)
         {
             externalSprinting = sprinting;
@@ -280,7 +290,11 @@ namespace AUREX.Engine
             if (injuryLocomotion != null) injuryLocomotion.SetMovementVelocity(worldVelocity);
             if (locomotionPolish != null)
                 locomotionPolish.SetMovementState(worldVelocity, grounded, sprinting, crouching, swimming);
-            if (aimPosture != null) aimPosture.SetMovementState(worldVelocity, grounded);
+            if (aimPosture != null)
+            {
+                aimPosture.SetMovementState(worldVelocity, grounded);
+                aimPosture.SetInjuryFactors(CurrentAimFactor, CurrentGripFactor);
+            }
             if (animationSignals != null)
                 animationSignals.SetLocomotion(new Vector3(worldVelocity.x, 0f, worldVelocity.z).magnitude,
                     verticalSpeed, grounded, sprinting, swimming, crouching);
