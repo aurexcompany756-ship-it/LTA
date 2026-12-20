@@ -103,3 +103,12 @@ def test_batch44_interaction_driver_has_unique_meta_guid_and_twenty_eight_total_
         guids.append(match.group(1))
     assert len(metas) == 28
     assert len(set(guids)) == 28
+
+
+def test_interaction_restores_previous_weapon_grip_instead_of_forcing_relaxed_hands():
+    source = read("AurexCharacterContextInteractionDriver.cs")
+    for token in ["previousLeftHandPose", "previousRightHandPose", "SaveCurrentHandPoses()",
+                  "handPose.GetHandPose(0)", "handPose.GetHandPose(1)",
+                  "handPose.SetHandPose(0, previousLeftHandPose)",
+                  "handPose.SetHandPose(1, previousRightHandPose)"]:
+        assert token in source
