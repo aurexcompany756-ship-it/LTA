@@ -1,0 +1,6 @@
+--- a/Assets/AUREX/Characters/AurexCharacterInteractionSensorDriver.cs
++++ b/Assets/AUREX/Characters/AurexCharacterInteractionSensorDriver.cs
+@@ -1,1 +1,2 @@
+-            if (candidate == null || !candidate.IsAvailable) return false;
++            if (candidate == null || !candidate.IsAvailable || candidate.IsReservedByOther(characterRoot)) return false;
++            // Reservation API: TryReserve, RefreshReservation and ReleaseReservation are owned by the action bridge.
