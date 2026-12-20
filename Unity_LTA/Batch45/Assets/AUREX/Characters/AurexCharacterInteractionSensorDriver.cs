@@ -51,7 +51,7 @@ namespace AUREX.Engine
 
         public AurexWorldInteractable FocusedInteractable => focused;
         public bool HasFocus => focused != null && focused.IsAvailable;
-        public bool CanInteract => HasFocus && contextInteractions != null && !contextInteractions.IsBusy;
+        public bool CanInteract => HasFocus && !focused.IsReservedByOther(characterRoot) && contextInteractions != null && !contextInteractions.IsBusy;
 
         public void Initialize(AurexCharacterContextInteractionDriver interactionDriver,
             AurexCharacterMotionStateRouter motionRouter, Transform root, Camera cameraOverride = null,
@@ -87,7 +87,7 @@ namespace AUREX.Engine
         {
             if (!CanInteract) return false;
             AurexWorldInteractable selected = focused;
-            if (!selected.IsAvailable) return false;
+            if (!selected.IsAvailable || selected.IsReservedByOther(characterRoot)) return false;
             bool started = contextInteractions.BeginInteraction(
                 selected.InteractionId, selected.InteractionTarget);
             if (!started) return false;
@@ -167,7 +167,7 @@ namespace AUREX.Engine
         private bool TryScore(AurexWorldInteractable candidate, out float score)
         {
             score = float.NegativeInfinity;
-            if (candidate == null || !candidate.IsAvailable) return false;
+            if (candidate == null || !candidate.IsAvailable || candidate.IsReservedByOther(characterRoot)) return false;
             Vector3 point = candidate.GetFocusPoint();
             Vector3 toPoint = point - viewCamera.transform.position;
             float viewDistance = toPoint.magnitude;
