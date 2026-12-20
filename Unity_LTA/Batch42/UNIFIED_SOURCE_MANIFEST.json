@@ -1,6 +1,6 @@
 {
   "project": "LTA — Legends Through Adventures",
-  "release": "Cumulative Character Source Overlay — Batch32R through Batch46",
+  "release": "Cumulative Character Source Overlay — Batch32R through Batch47",
   "release_type": "source overlay only; not a complete Unity project and not an APK",
   "unity_target": "6000.7.0f1",
   "platform_priority": [
@@ -8,14 +8,14 @@
     "Windows"
   ],
   "repository": "aurexcompany756-ship-it/LTA",
-  "branch": "unity-lta-batch46-interaction-action-events",
-  "parent_branch": "unity-lta-batch45-world-interaction-sensing",
+  "branch": "unity-lta-batch47-interaction-reservations",
+  "parent_branch": "unity-lta-batch46-interaction-action-events",
   "archive": {
-    "filename": "LTA_Character_Batch32R_Batch46_Unified_Source_Overlay.zip",
-    "bytes": 174825,
-    "entries": 150,
-    "sha256": "78c114186b90cd51a82e6777b7a2dd8d3a1257a0d50757ef66d5d7c39a635112",
-    "checksum_sidecar": "Unity_LTA/Batch46/LTA_Character_Batch32R_Batch46_Unified_Source_Overlay.zip.sha256",
+    "filename": "LTA_Character_Batch32R_Batch47_Unified_Source_Overlay.zip",
+    "bytes": 180845,
+    "entries": 156,
+    "sha256": "ec6e57de2b9dfdae4e1d916eb76bc78f936ff0c1d13c1459dcd1efc85233fb74",
+    "checksum_sidecar": "Unity_LTA/Batch47/LTA_Character_Batch32R_Batch47_Unified_Source_Overlay.zip.sha256",
     "zip_integrity": "PASS",
     "binary_hosted_in_repository": false,
     "reproducible_from_branch_sources": true,
@@ -24,9 +24,9 @@
   "counts": {
     "csharp": 31,
     "unity_meta": 31,
-    "python_tests": 173,
-    "integration_patches": 15,
-    "zip_entries": 150
+    "python_tests": 189,
+    "integration_patches": 16,
+    "zip_entries": 156
   },
   "batch42_components": [
     "AurexCharacterLocomotionPolishDriver",
@@ -80,13 +80,19 @@
     "separate action-committed, completed and cancelled callbacks per interactable",
     "interaction sensor starts the action bridge after the matching contextual profile begins",
     "interaction context rollback if the action bridge rejects a newly started sequence",
-    "optional timed action-commit and completion fallback for clips without Animation Events"
+    "optional timed action-commit and completion fallback for clips without Animation Events",
+    "local per-interactable reservation leases prevent two characters in the same scene from beginning the same action",
+    "reservation owner and unscaled-time expiry are tracked per interactable",
+    "active animation action bridge renews its reservation while the interaction runs",
+    "sensor focus and begin checks ignore interactables reserved by another character",
+    "reservation is released on completion, cancellation, action failure, target loss or lease timeout",
+    "reserved and reservation-released events support UI/world feedback; multiplayer replication remains an external authoritative service"
   ],
   "verification": {
-    "python_tests": "173 passed",
+    "python_tests": "189 passed",
     "csharp_structural_check": "31 source files passed brace/preprocessor checks",
     "unity_meta": "31 unique GUIDs",
-    "integration_patches": "15/15 root patches parsed with git apply --numstat",
+    "integration_patches": "16/16 root patches parsed with git apply --numstat",
     "zip_integrity": "PASS",
     "sha256": "verified",
     "recovery_copy": "byte-identical",
@@ -179,7 +185,8 @@
     "Batch31_Builder_WeaponHandling_Integration.patch",
     "Batch31_Builder_ContextInteraction_Integration.patch",
     "Batch31_Builder_InteractionSensor_Integration.patch",
-    "Batch31_Builder_InteractionActionBridge_Integration.patch"
+    "Batch31_Builder_InteractionActionBridge_Integration.patch",
+    "Batch45_WorldInteraction_Reservation_Integration.patch"
   ],
   "files": [
     "Unity_LTA/Batch43/README_AR.md",
@@ -212,7 +219,13 @@
     "Unity_LTA/Batch46/Patches/Batch31_Builder_InteractionActionBridge_Integration.patch",
     "Unity_LTA/Batch46/Tests/test_batch_46_interaction_action_bridge.py",
     "Unity_LTA/Batch46/Assets/AUREX/Characters/AurexCharacterInteractionActionBridge.cs",
-    "Unity_LTA/Batch46/Assets/AUREX/Characters/AurexCharacterInteractionActionBridge.cs.meta"
+    "Unity_LTA/Batch46/Assets/AUREX/Characters/AurexCharacterInteractionActionBridge.cs.meta",
+    "Unity_LTA/Batch47/README_AR.md",
+    "Unity_LTA/Batch47/Docs/INTEGRATION_NOTES_AR.md",
+    "Unity_LTA/Batch47/Docs/TEST_REPORT_AR.md",
+    "Unity_LTA/Batch47/RECOVERY_STATUS_AR.md",
+    "Unity_LTA/Batch47/Patches/Batch45_WorldInteraction_Reservation_Integration.patch",
+    "Unity_LTA/Batch47/Tests/test_batch_47_interaction_reservations.py"
   ],
   "github_repository": "aurexcompany756-ship-it/LTA",
   "github_branch": "unity-lta-batch44-context-interactions",
