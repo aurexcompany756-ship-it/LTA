@@ -128,6 +128,19 @@ def test_weapon_driver_reapplies_weapon_state_after_component_reenable():
     assert "router.SetWeaponAimPivot(activeWeaponPivot)" in source
     assert "ApplyHandPoses();" in source
 
+
+def test_loadout_driver_automatically_refreshes_weapon_profile_when_primary_changes():
+    loadout = read("AurexCharacterLoadoutDriver.cs")
+    assert "SetWeaponHandlingDriver(AurexCharacterWeaponHandlingDriver driver)" in loadout
+    assert loadout.count("weaponHandling.SetWeaponFromPrimaryLoadout()") == 2
+
+
+def test_weapon_driver_clears_stale_profile_when_primary_item_has_no_matching_profile():
+    source = read("AurexCharacterWeaponHandlingDriver.cs")
+    method = source[source.index("public bool SetWeaponFromPrimaryLoadout()"):source.index("public void ClearWeapon()")]
+    assert "if (hasWeapon) ClearWeapon();" in method
+    assert "if (SetWeaponProfile(itemId)) return true;" in method
+
 def test_all_twenty_seven_character_meta_guids_are_unique():
     metas = list(CHAR.glob("*.cs.meta"))
     guids = []
