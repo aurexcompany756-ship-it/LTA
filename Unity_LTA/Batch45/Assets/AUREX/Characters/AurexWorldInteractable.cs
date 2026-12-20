@@ -27,6 +27,12 @@ namespace AUREX.Engine
         [SerializeField] private AurexWorldInteractableEvent onActionCommitted = new AurexWorldInteractableEvent();
         [SerializeField] private AurexWorldInteractableEvent onCompleted = new AurexWorldInteractableEvent();
         [SerializeField] private AurexWorldInteractableEvent onCancelled = new AurexWorldInteractableEvent();
+        [SerializeField] private AurexWorldInteractableEvent onReserved = new AurexWorldInteractableEvent();
+        [SerializeField] private AurexWorldInteractableEvent onReservationReleased = new AurexWorldInteractableEvent();
+        [SerializeField, Min(0.5f)] private float defaultReservationLeaseSeconds = 4f;
+
+        private Transform reservationOwner;
+        private float reservationExpiresAt;
 
         public string InteractionId => interactionId;
         public AurexCharacterInteractionType InteractionType => interactionType;
@@ -38,6 +44,15 @@ namespace AUREX.Engine
         public bool RequireLineOfSight => requireLineOfSight;
         public bool IsAvailable => available && isActiveAndEnabled && gameObject.activeInHierarchy
             && !string.IsNullOrEmpty(interactionId);
+        public bool IsReserved
+        {
+            get
+            {
+                ExpireReservationIfNeeded();
+                return reservationOwner != null && Time.unscaledTime < reservationExpiresAt;
+            }
+        }
+        public Transform ReservationOwner => IsReserved ? reservationOwner : null;
         public Transform InteractionTarget => interactionAnchor != null ? interactionAnchor : transform;
         public Transform FocusTarget => focusAnchor != null ? focusAnchor : InteractionTarget;
 
@@ -52,6 +67,52 @@ namespace AUREX.Engine
                         return interactionColliders[i].bounds.center;
             }
             return transform.position;
+        }
+
+        public bool IsReservedByOther(Transform owner)
+        {
+            return IsReserved && reservationOwner != owner;
+        }
+
+        public bool TryReserve(Transform owner, float leaseSeconds = -1f)
+        {
+            if (owner == null || !IsAvailable) return false;
+            ExpireReservationIfNeeded();
+            if (reservationOwner != null && reservationOwner != owner) return false;
+            bool newlyReserved = reservationOwner == null;
+            reservationOwner = owner;
+            float lease = leaseSeconds > 0f ? leaseSeconds : defaultReservationLeaseSeconds;
+            reservationExpiresAt = Time.unscaledTime + Mathf.Max(0.5f, lease);
+            if (newlyReserved) onReserved.Invoke(this);
+            return true;
+        }
+
+        public bool RefreshReservation(Transform owner, float leaseSeconds = -1f)
+        {
+            ExpireReservationIfNeeded();
+            if (owner == null || reservationOwner != owner) return false;
+            float lease = leaseSeconds > 0f ? leaseSeconds : defaultReservationLeaseSeconds;
+            reservationExpiresAt = Time.unscaledTime + Mathf.Max(0.5f, lease);
+            return true;
+        }
+
+        public bool ReleaseReservation(Transform owner)
+        {
+            ExpireReservationIfNeeded();
+            if (owner == null || reservationOwner != owner) return false;
+            reservationOwner = null;
+            reservationExpiresAt = 0f;
+            onReservationReleased.Invoke(this);
+            return true;
+        }
+
+        private void ExpireReservationIfNeeded()
+        {
+            if (reservationOwner == null) return;
+            if (Time.unscaledTime < reservationExpiresAt) return;
+            reservationOwner = null;
+            reservationExpiresAt = 0f;
+            onReservationReleased.Invoke(this);
         }
 
         public void SetAvailable(bool value) { available = value; }
