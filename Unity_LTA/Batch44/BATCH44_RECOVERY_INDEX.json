@@ -1,0 +1,63 @@
+{
+  "project": "LTA — Legends Through Adventures",
+  "release": "Cumulative Character Source Overlay — Batch32R through Batch44",
+  "release_type": "source overlay only; not a complete Unity project and not an APK",
+  "unity_target": "6000.7.0f1",
+  "platform_priority": [
+    "Android",
+    "Windows"
+  ],
+  "repository": "aurexcompany756-ship-it/LTA",
+  "branch": "unity-lta-batch44-context-interactions",
+  "parent_branch": "unity-lta-batch43-weapon-handling",
+  "archive": {
+    "filename": "LTA_Character_Batch32R_Batch44_Unified_Source_Overlay.zip",
+    "bytes": 160707,
+    "entries": 130,
+    "sha256": "a3c884683731ca487aaaf927889d63b4c94ac9b6c1c88961c9a44e8f8f5cfc97",
+    "checksum_sidecar": "Unity_LTA/Batch44/LTA_Character_Batch32R_Batch44_Unified_Source_Overlay.zip.sha256",
+    "zip_integrity": "PASS",
+    "binary_hosted_in_repository": false,
+    "reproducible_from_branch_sources": true,
+    "recovery_copy_byte_identical": true
+  },
+  "counts": {
+    "csharp": 28,
+    "unity_meta": 28,
+    "python_tests": 143,
+    "integration_patches": 13,
+    "zip_entries": 130
+  },
+  "batch44_components": [
+    "AurexCharacterContextInteractionDriver"
+  ],
+  "updated_components": [
+    "AurexCharacterDetailBuilder",
+    "AurexCharacterInteractionBridge",
+    "AurexCharacterHandPoseDriver",
+    "AurexCharacterMotionStateRouter"
+  ],
+  "batch44_features": [
+    "context profiles for doors, pickups, phones, dialogue, vehicle entry/exit, consoles, sitting, ladders, pushing, inspection and shop counters",
+    "interaction state phases idle/reaching/performing/completed/cancelled",
+    "reach bridge support for Transform or world-space contact point",
+    "primary/support hand poses, gaze and optional gesture per profile",
+    "start/finish/phase/progress events for UI and gameplay integration",
+    "safe completion/cancellation restoring reach, gaze, movement-interaction state and pre-interaction hand poses",
+    "runtime profile registration/unregistration"
+  ],
+  "verification": {
+    "python_tests": "143 passed",
+    "csharp_structural_check": "28 source files passed brace/preprocessor checks",
+    "unity_meta": "28 unique GUIDs",
+    "integration_patches": "13/13 root patches parsed with git apply --numstat",
+    "zip_integrity": "PASS",
+    "sha256": "verified",
+    "recovery_copy": "byte-identical",
+    "unity_compile": "not run",
+    "play_mode": "not run",
+    "android_apk": "not built",
+    "device_test": "not run"
+  },
+  "recovery_warning": "Character source overlay only. It does not contain the full Unity project, world scenes, production character model, final Animator Controller, production audio/material assets, complete world-interaction prefabs or APK."
+}
