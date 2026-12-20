@@ -1,0 +1,17 @@
+{
+  "release": "AUREX DRIVE Batch 08 Integrated",
+  "parent": "aurex-drive-batch-07",
+  "platforms": [
+    "Android",
+    "Windows"
+  ],
+  "features": [
+    "configurable steering calibration",
+    "optional accelerometer tilt steering",
+    "responsive mobile action bar",
+    "per-vehicle test telemetry and speed trace"
+  ],
+  "full_archive_sha256": "6c553488f08d8ca262a5f8c7f7f028dda5caea6aa6565763377a2a93e3ca7536",
+  "archive_delivered_in_conversation": true,
+  "github_branch_contains_release_metadata_only": true
+}
