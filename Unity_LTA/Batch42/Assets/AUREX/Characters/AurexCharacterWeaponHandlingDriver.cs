@@ -166,7 +166,7 @@ namespace AUREX.Engine
 
         public void ToggleAim()
         {
-            if (!hasWeapon || reloading) return;
+            if (!hasWeapon || reloading || readyState == AurexCharacterWeaponReadyState.Stowed) return;
             SetReadyState(readyState == AurexCharacterWeaponReadyState.Aiming
                 ? AurexCharacterWeaponReadyState.HighReady
                 : AurexCharacterWeaponReadyState.Aiming);
