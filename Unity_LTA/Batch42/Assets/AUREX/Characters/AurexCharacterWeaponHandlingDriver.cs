@@ -92,6 +92,7 @@ namespace AUREX.Engine
             hasWeapon = false;
             reloading = false;
             reloadProgress = 0f;
+            SetWeaponFromPrimaryLoadout();
         }
 
         public bool RegisterProfile(AurexCharacterWeaponHandlingProfile profile)
@@ -290,6 +291,22 @@ namespace AUREX.Engine
             int primaryIndex = 1 - supportIndex;
             handPose.SetHandPose(primaryIndex, primary);
             handPose.SetHandPose(supportIndex, UsesSupportHand ? support : AurexCharacterHandPose.Relaxed);
+        }
+
+        private void OnEnable()
+        {
+            if (!hasWeapon) return;
+            if (router != null)
+            {
+                router.SetWeaponAimPivot(activeWeaponPivot);
+                router.SetAiming(readyState == AurexCharacterWeaponReadyState.Aiming);
+            }
+            else if (aimPosture != null)
+            {
+                aimPosture.SetWeaponPivot(activeWeaponPivot);
+                aimPosture.SetAiming(readyState == AurexCharacterWeaponReadyState.Aiming);
+            }
+            ApplyHandPoses();
         }
 
         private void OnDisable()
