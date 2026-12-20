@@ -1,6 +1,6 @@
 {
   "project": "LTA — Legends Through Adventures",
-  "release": "Cumulative Character Source Overlay — Batch32R through Batch42",
+  "release": "Cumulative Character Source Overlay — Batch32R through Batch43",
   "release_type": "source overlay only; not a complete Unity project and not an APK",
   "unity_target": "6000.7.0f1",
   "platform_priority": [
@@ -8,29 +8,25 @@
     "Windows"
   ],
   "repository": "aurexcompany756-ship-it/LTA",
-  "branch": "unity-lta-batch42-natural-locomotion",
-  "parent_branch": "unity-lta-batch41-injury-locomotion",
+  "branch": "unity-lta-batch43-weapon-handling",
+  "parent_branch": "unity-lta-batch42-natural-locomotion",
   "archive": {
-    "filename": "LTA_Character_Batch32R_Batch42_Unified_Source_Overlay.zip",
-    "bytes": 131225,
-    "entries": 113,
-    "sha256": "a39a1c321e640ae63de64cd80b47c9dab9c2d34f1a664e1c23ad227f2f197e5d",
-    "checksum_sidecar": "Unity_LTA/Batch42/LTA_Character_Batch32R_Batch42_Unified_Source_Overlay.zip.sha256",
+    "filename": "LTA_Character_Batch32R_Batch43_Unified_Source_Overlay.zip",
+    "bytes": 146100,
+    "entries": 121,
+    "sha256": "84ff9c712da52a44056fe079d61a2870e183c705b85264c7d3487dbb0aeb38b0",
+    "checksum_sidecar": "Unity_LTA/Batch43/LTA_Character_Batch32R_Batch43_Unified_Source_Overlay.zip.sha256",
     "zip_integrity": "PASS",
     "binary_hosted_in_repository": false,
     "reproducible_from_branch_sources": true,
-    "local_recovery_copy_byte_identical": true,
-    "local_paths": [
-      "/mnt/data/LTA_Character_Batch32R_Batch42_Unified_Source_Overlay.zip",
-      "/mnt/data/recovery/LTA_Character_Batch32R_Batch42_Unified_Source_Overlay.zip"
-    ]
+    "recovery_copy_byte_identical": true
   },
   "counts": {
-    "csharp": 26,
-    "unity_meta": 26,
-    "python_tests": 109,
-    "integration_patches": 11,
-    "zip_entries": 113
+    "csharp": 27,
+    "unity_meta": 27,
+    "python_tests": 129,
+    "integration_patches": 12,
+    "zip_entries": 121
   },
   "batch42_components": [
     "AurexCharacterLocomotionPolishDriver",
@@ -57,13 +53,21 @@
     "Batch42 natural secondary motion for starts, braking, turns, stride rhythm and stop settling",
     "Batch42 aim posture with breathing sway and dynamic stability affected by fatigue, stress and injury",
     "Batch42 optional weapon pivot recoil with smooth recovery",
-    "unified motion state routing for movement, aiming, interaction, speech, injury and environmental states"
+    "unified motion state routing for movement, aiming, interaction, speech, injury and environmental states",
+    "data-driven weapon handling profiles for Unarmed, Sidearm, Compact, LongGun, Heavy and Tool",
+    "weapon ready states for Stowed, LowReady, HighReady, Aiming and Reloading",
+    "one-hand/two-hand grip coordination with configurable support-hand index",
+    "automatic support-hand stance for LongGun and Heavy profiles",
+    "runtime weapon profile registration and removal",
+    "automatic primary loadout profile restore/synchronization during Initialize, Equip and Unequip",
+    "weapon pivot resolution, shot recoil routing and reload progress state",
+    "injury- and condition-aware aim stability, grip and reload handling output"
   ],
   "verification": {
-    "python_tests": "109 passed",
-    "csharp_structural_check": "26 source files passed brace and preprocessor checks",
-    "unity_meta": "26 unique GUIDs",
-    "integration_patches": "11/11 root patches passed git apply --numstat",
+    "python_tests": "129 passed",
+    "csharp_structural_check": "27 source files passed brace/preprocessor checks",
+    "unity_meta": "27 unique GUIDs",
+    "integration_patches": "12/12 passed git apply --numstat",
     "zip_integrity": "PASS",
     "sha256": "verified",
     "recovery_copy": "byte-identical",
@@ -73,8 +77,8 @@
     "device_test": "not run"
   },
   "recovery_warning": "This is a cumulative character source overlay. It does not reconstruct the missing complete Unity world project, production character model, final animation controller, audio assets, final materials, or Android APK.",
-  "source_file_count": 26,
-  "unity_meta_file_count": 26,
+  "source_file_count": 27,
+  "unity_meta_file_count": 27,
   "source_files": [
     "Assets/AUREX/Characters/AurexCharacterAnimationSignalBridge.cs",
     "Assets/AUREX/Characters/AurexCharacterBalanceDriver.cs",
@@ -101,7 +105,8 @@
     "Assets/AUREX/Characters/AurexCharacterReachMath.cs",
     "Assets/AUREX/Characters/AurexCharacterSpeechVisemeDriver.cs",
     "Assets/AUREX/Characters/AurexCharacterSurfaceResponseDriver.cs",
-    "Assets/AUREX/Characters/AurexCharacterAimPostureDriver.cs"
+    "Assets/AUREX/Characters/AurexCharacterAimPostureDriver.cs",
+    "Unity_LTA/Batch42/Assets/AUREX/Characters/AurexCharacterWeaponHandlingDriver.cs"
   ],
   "meta_files": [
     "Assets/AUREX/Characters/AurexCharacterAnimationSignalBridge.cs.meta",
@@ -129,7 +134,8 @@
     "Assets/AUREX/Characters/AurexCharacterReachMath.cs.meta",
     "Assets/AUREX/Characters/AurexCharacterSpeechVisemeDriver.cs.meta",
     "Assets/AUREX/Characters/AurexCharacterSurfaceResponseDriver.cs.meta",
-    "Assets/AUREX/Characters/AurexCharacterAimPostureDriver.cs.meta"
+    "Assets/AUREX/Characters/AurexCharacterAimPostureDriver.cs.meta",
+    "Unity_LTA/Batch42/Assets/AUREX/Characters/AurexCharacterWeaponHandlingDriver.cs.meta"
   ],
   "root_integration_patches": [
     "Batch31_Builder_CharacterActions_Integration.patch",
@@ -142,6 +148,15 @@
     "Batch31_Builder_InjuryResponse_Integration.patch",
     "Batch31_Builder_MotionBalance_Integration.patch",
     "Batch31_Builder_NaturalLocomotion_Aim_Integration.patch",
-    "Batch31_to_CharacterBatch32_Initialize.patch"
+    "Batch31_to_CharacterBatch32_Initialize.patch",
+    "Batch31_Builder_WeaponHandling_Integration.patch"
+  ],
+  "files": [
+    "Unity_LTA/Batch43/README_AR.md",
+    "Unity_LTA/Batch43/Docs/INTEGRATION_NOTES_AR.md",
+    "Unity_LTA/Batch43/Patches/Batch31_Builder_WeaponHandling_Integration.patch",
+    "Unity_LTA/Batch43/Tests/test_batch_43_weapon_handling.py",
+    "Unity_LTA/Batch42/Assets/AUREX/Characters/AurexCharacterWeaponHandlingDriver.cs",
+    "Unity_LTA/Batch42/Assets/AUREX/Characters/AurexCharacterWeaponHandlingDriver.cs.meta"
   ]
 }
