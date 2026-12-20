@@ -1,0 +1,21 @@
+{
+  "release": "AUREX DRIVE Batch 07 Integrated",
+  "parent": "aurex-drive-batch-06",
+  "parent_sha256": "e76343bad52ececcf28215103456f6ee642b85ccda8e7a58f2ec2234b9f37f4b",
+  "python_source_tests": "336 PASS",
+  "python_subtests": "63 PASS",
+  "csharp_files_structurally_scanned": 100,
+  "csharp_delimiter_errors": 0,
+  "json_and_asmdef_files_parsed": 17,
+  "baseline_files_deleted": 0,
+  "unity_compile": "NOT RUN",
+  "play_mode": "NOT RUN",
+  "android_apk": "NOT RUN",
+  "windows_player": "NOT RUN",
+  "physical_device_tests": "NOT RUN",
+  "caveats": [
+    "Source checks are not a Unity C# compile or runtime test.",
+    "Vehicle meshes remain procedural prototypes, not production vehicle art.",
+    "No BeamNG-level soft-body deformation, SSR or ray tracing."
+  ]
+}
