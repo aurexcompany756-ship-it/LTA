@@ -9,3 +9,5 @@
 - Bind onReserved and onReservationReleased to HUD/world feedback as required.
 - The lease is local only. For multiplayer, route reserve/refresh/release through the authoritative networking/session system and replicate the granted owner/expiry.
 - No Unity Compile, Play Mode, APK or device tests have been run.
+
+- Set `maximumSequenceDurationSeconds` slightly above the longest authored interaction animation; it is a watchdog even when Animation Events are enabled.
