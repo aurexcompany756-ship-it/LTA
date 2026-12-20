@@ -1,0 +1,61 @@
+{
+  "project": "LTA — Legends Through Adventures",
+  "release": "Cumulative Character Source Overlay — Batch32R through Batch45",
+  "release_type": "source overlay only; not a complete Unity project and not an APK",
+  "unity_target": "6000.7.0f1",
+  "platform_priority": [
+    "Android",
+    "Windows"
+  ],
+  "repository": "aurexcompany756-ship-it/LTA",
+  "branch": "unity-lta-batch45-social-awareness",
+  "parent_branch": "unity-lta-batch44-context-interactions",
+  "archive": {
+    "filename": "LTA_Character_Batch32R_Batch45_Unified_Source_Overlay.zip",
+    "bytes": 169980,
+    "entries": 137,
+    "sha256": "1b6a209bf982f22f5415074293c568d1ae6f5f6267e6c7422c2c0a772bc1e195",
+    "checksum_sidecar": "Unity_LTA/Batch45/LTA_Character_Batch32R_Batch45_Unified_Source_Overlay.zip.sha256",
+    "zip_integrity": "PASS",
+    "binary_hosted_in_repository": false,
+    "reproducible_from_branch_sources": true,
+    "recovery_copy_byte_identical": true
+  },
+  "counts": {
+    "csharp": 29,
+    "unity_meta": 29,
+    "python_tests": 160,
+    "integration_patches": 14,
+    "zip_entries": 137
+  },
+  "batch45_components": [
+    "AurexCharacterSocialAwarenessDriver"
+  ],
+  "updated_components": [
+    "AurexCharacterDetailBuilder",
+    "AurexCharacterMotionStateRouter",
+    "AurexCharacterPresenceDriver"
+  ],
+  "batch45_features": [
+    "priority-aware ambient reactions to greeting, sound, impact, near miss, suspicious movement, vehicle horn, weather shift and pet approach",
+    "per-profile range, minimum intensity, cooldown and reaction priority",
+    "target or world-point attention focus and optional gestures",
+    "conversation tracking and listening/speaking turn notifications",
+    "high-priority reaction can interrupt conversation; lower-priority events are rejected",
+    "UnityEvents for reaction and conversation lifecycle"
+  ],
+  "verification": {
+    "python_tests": "160 passed",
+    "csharp_structural_check": "29 source files passed brace/preprocessor checks",
+    "unity_meta": "29 unique GUIDs",
+    "integration_patches": "14/14 root patches parsed with git apply --numstat",
+    "zip_integrity": "PASS",
+    "sha256": "verified",
+    "recovery_copy": "byte-identical",
+    "unity_compile": "not run",
+    "play_mode": "not run",
+    "android_apk": "not built",
+    "device_test": "not run"
+  },
+  "recovery_warning": "Character source overlay only; it does not contain the full Unity project, world scenes, final imported character model, production audio/material assets, complete perception/NPC AI systems or APK."
+}
