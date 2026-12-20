@@ -1,0 +1,11 @@
+--- a/Unity_LTA/Batch31/Assets/AUREX/Characters/AurexCharacterDetailBuilder.cs
++++ b/Unity_LTA/Batch31/Assets/AUREX/Characters/AurexCharacterDetailBuilder.cs
+@@ -1,4 +1,8 @@
+             motionRouter.Initialize(characterAnimator, GetComponent<CharacterController>(), motor,
+                 animationSignals, footsteps, balance, presence, handPose, conditionResponse,
+                 impactResponse, eyeFocus, speechVisemes, injuryMobility, damageResponse,
+                 injuryLocomotion, locomotionPolish, aimPosture);
++
++            AurexCharacterWeaponHandlingDriver weaponHandling = GetComponent<AurexCharacterWeaponHandlingDriver>();
++            if (weaponHandling == null) weaponHandling = gameObject.AddComponent<AurexCharacterWeaponHandlingDriver>();
++            weaponHandling.Initialize(motionRouter, handPose, loadout, aimPosture);
