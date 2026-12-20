@@ -1,0 +1,65 @@
+{
+  "project": "LTA — Legends Through Adventures",
+  "release": "Cumulative Character Source Overlay — Batch32R through Batch43",
+  "release_type": "source overlay only; not a complete Unity project and not an APK",
+  "unity_target": "6000.7.0f1",
+  "platform_priority": [
+    "Android",
+    "Windows"
+  ],
+  "repository": "aurexcompany756-ship-it/LTA",
+  "branch": "unity-lta-batch43-weapon-handling",
+  "parent_branch": "unity-lta-batch42-natural-locomotion",
+  "archive": {
+    "filename": "LTA_Character_Batch32R_Batch43_Unified_Source_Overlay.zip",
+    "bytes": 146100,
+    "entries": 121,
+    "sha256": "84ff9c712da52a44056fe079d61a2870e183c705b85264c7d3487dbb0aeb38b0",
+    "checksum_sidecar": "Unity_LTA/Batch43/LTA_Character_Batch32R_Batch43_Unified_Source_Overlay.zip.sha256",
+    "zip_integrity": "PASS",
+    "binary_hosted_in_repository": false,
+    "reproducible_from_branch_sources": true,
+    "recovery_copy_byte_identical": true
+  },
+  "counts": {
+    "csharp": 27,
+    "unity_meta": 27,
+    "python_tests": 129,
+    "integration_patches": 12,
+    "zip_entries": 121
+  },
+  "batch43_components": [
+    "AurexCharacterWeaponHandlingDriver"
+  ],
+  "updated_dependencies": [
+    "AurexCharacterLoadoutDriver",
+    "AurexCharacterDetailBuilder",
+    "AurexCharacterMotionStateRouter",
+    "AurexCharacterAimPostureDriver",
+    "AurexCharacterHandPoseDriver"
+  ],
+  "features": [
+    "data-driven weapon modes and per-item handling profiles",
+    "ready-state presentation: stowed, low-ready, high-ready, aim and reload",
+    "one-hand/two-hand support-hand pose coordination",
+    "runtime profile registration/unregistration",
+    "automatic synchronization with saved/equipped primary loadout items",
+    "automatic clearing of stale weapon profile when item profile is absent",
+    "aim pivot and visual recoil integration",
+    "condition/injury-sensitive grip, reload and aim stability factors"
+  ],
+  "verification": {
+    "python_tests": "129 passed",
+    "csharp_structural_check": "27 source files passed brace/preprocessor checks",
+    "unity_meta": "27 unique GUIDs",
+    "integration_patches": "12/12 passed git apply --numstat",
+    "zip_integrity": "PASS",
+    "sha256": "verified",
+    "recovery_copy": "byte-identical",
+    "unity_compile": "not run",
+    "play_mode": "not run",
+    "android_apk": "not built",
+    "device_test": "not run"
+  },
+  "recovery_warning": "This is a character source overlay, not the complete Unity game project. It excludes the missing world scenes, production imported character model, final Animator Controller, full audio/material assets, weapon prefab catalogue and APK. Weapon Profiles and prefab references must be configured in the actual game project."
+}
