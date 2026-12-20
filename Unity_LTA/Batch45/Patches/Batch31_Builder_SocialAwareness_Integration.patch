@@ -1,0 +1,9 @@
+--- a/Unity_LTA/Batch31/Assets/AUREX/Characters/AurexCharacterDetailBuilder.cs
++++ b/Unity_LTA/Batch31/Assets/AUREX/Characters/AurexCharacterDetailBuilder.cs
+@@ -1 +1,6 @@
+             contextInteractions.Initialize(motionRouter, interactionBridge, handPose);
++
++            // Batch 45: NPC/world stimulus reactions and conversation turn-taking.
++            AurexCharacterSocialAwarenessDriver socialAwareness = GetComponent<AurexCharacterSocialAwarenessDriver>();
++            if (socialAwareness == null) socialAwareness = gameObject.AddComponent<AurexCharacterSocialAwarenessDriver>();
++            socialAwareness.Initialize(motionRouter);
