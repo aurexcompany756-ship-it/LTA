@@ -70,7 +70,6 @@ namespace AUREX.Engine
             neckRoot = neckRoot != null ? neckRoot : FindNamed(hierarchy, "Rig_Neck", "Neck");
             leftShoulder = leftShoulder != null ? leftShoulder : FindNamed(hierarchy, "Rig_Shoulder_L", "Shoulder_L", "LeftShoulder");
             rightShoulder = rightShoulder != null ? rightShoulder : FindNamed(hierarchy, "Rig_Shoulder_R", "Shoulder_R", "RightShoulder");
-            if (spineRoot == null) spineRoot = upperBodyFallback;
 
             bones[0] = spineRoot;
             bones[1] = neckRoot;
