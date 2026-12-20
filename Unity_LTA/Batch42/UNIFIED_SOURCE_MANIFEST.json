@@ -1,6 +1,6 @@
 {
   "project": "LTA — Legends Through Adventures",
-  "release": "Cumulative Character Source Overlay — Batch32R through Batch45",
+  "release": "Cumulative Character Source Overlay — Batch32R through Batch46",
   "release_type": "source overlay only; not a complete Unity project and not an APK",
   "unity_target": "6000.7.0f1",
   "platform_priority": [
@@ -8,25 +8,25 @@
     "Windows"
   ],
   "repository": "aurexcompany756-ship-it/LTA",
-  "branch": "unity-lta-batch45-world-interaction-sensing",
-  "parent_branch": "unity-lta-batch44-context-interactions",
+  "branch": "unity-lta-batch46-interaction-action-events",
+  "parent_branch": "unity-lta-batch45-world-interaction-sensing",
   "archive": {
-    "filename": "LTA_Character_Batch32R_Batch45_Unified_Source_Overlay.zip",
-    "bytes": 166699,
-    "entries": 141,
-    "sha256": "5ad8b53de9983cbf2c92441267115b06bedf0230ed112acb7797d80388cea362",
-    "checksum_sidecar": "Unity_LTA/Batch45/LTA_Character_Batch32R_Batch45_Unified_Source_Overlay.zip.sha256",
+    "filename": "LTA_Character_Batch32R_Batch46_Unified_Source_Overlay.zip",
+    "bytes": 174825,
+    "entries": 150,
+    "sha256": "78c114186b90cd51a82e6777b7a2dd8d3a1257a0d50757ef66d5d7c39a635112",
+    "checksum_sidecar": "Unity_LTA/Batch46/LTA_Character_Batch32R_Batch46_Unified_Source_Overlay.zip.sha256",
     "zip_integrity": "PASS",
     "binary_hosted_in_repository": false,
     "reproducible_from_branch_sources": true,
     "recovery_copy_byte_identical": true
   },
   "counts": {
-    "csharp": 30,
-    "unity_meta": 30,
-    "python_tests": 158,
-    "integration_patches": 14,
-    "zip_entries": 141
+    "csharp": 31,
+    "unity_meta": 31,
+    "python_tests": 173,
+    "integration_patches": 15,
+    "zip_entries": 150
   },
   "batch42_components": [
     "AurexCharacterLocomotionPolishDriver",
@@ -74,13 +74,19 @@
     "target score using distance, view direction, priority and line-of-sight obstruction checks",
     "gaze and HUD prompt updates on focus changes",
     "explicit input request starts the matching Batch44 interaction profile",
-    "sensor suppresses fresh interactions when an existing contextual interaction is busy"
+    "sensor suppresses fresh interactions when an existing contextual interaction is busy",
+    "Animation Event driven contextual action lifecycle with reach contact, action commit, progress, completion and cancellation",
+    "one-shot world-object action commit event at the authored hand contact/action frame",
+    "separate action-committed, completed and cancelled callbacks per interactable",
+    "interaction sensor starts the action bridge after the matching contextual profile begins",
+    "interaction context rollback if the action bridge rejects a newly started sequence",
+    "optional timed action-commit and completion fallback for clips without Animation Events"
   ],
   "verification": {
-    "python_tests": "158 passed",
-    "csharp_structural_check": "30 source files passed brace/preprocessor checks",
-    "unity_meta": "30 unique GUIDs",
-    "integration_patches": "14/14 root patches parsed with git apply --numstat",
+    "python_tests": "173 passed",
+    "csharp_structural_check": "31 source files passed brace/preprocessor checks",
+    "unity_meta": "31 unique GUIDs",
+    "integration_patches": "15/15 root patches parsed with git apply --numstat",
     "zip_integrity": "PASS",
     "sha256": "verified",
     "recovery_copy": "byte-identical",
@@ -90,8 +96,8 @@
     "device_test": "not run"
   },
   "recovery_warning": "This is a cumulative character source overlay. It does not reconstruct the missing complete Unity world project, production character model, final animation controller, audio assets, final materials, or Android APK.",
-  "source_file_count": 30,
-  "unity_meta_file_count": 30,
+  "source_file_count": 31,
+  "unity_meta_file_count": 31,
   "source_files": [
     "Assets/AUREX/Characters/AurexCharacterAnimationSignalBridge.cs",
     "Assets/AUREX/Characters/AurexCharacterBalanceDriver.cs",
@@ -122,7 +128,8 @@
     "Unity_LTA/Batch42/Assets/AUREX/Characters/AurexCharacterWeaponHandlingDriver.cs",
     "Unity_LTA/Batch44/Assets/AUREX/Characters/AurexCharacterContextInteractionDriver.cs",
     "Assets/AUREX/Characters/AurexCharacterInteractionSensorDriver.cs",
-    "Assets/AUREX/Characters/AurexWorldInteractable.cs"
+    "Assets/AUREX/Characters/AurexWorldInteractable.cs",
+    "Assets/AUREX/Characters/AurexCharacterInteractionActionBridge.cs"
   ],
   "meta_files": [
     "Assets/AUREX/Characters/AurexCharacterAnimationSignalBridge.cs.meta",
@@ -154,7 +161,8 @@
     "Unity_LTA/Batch42/Assets/AUREX/Characters/AurexCharacterWeaponHandlingDriver.cs.meta",
     "Unity_LTA/Batch44/Assets/AUREX/Characters/AurexCharacterContextInteractionDriver.cs.meta",
     "Assets/AUREX/Characters/AurexCharacterInteractionSensorDriver.cs.meta",
-    "Assets/AUREX/Characters/AurexWorldInteractable.cs.meta"
+    "Assets/AUREX/Characters/AurexWorldInteractable.cs.meta",
+    "Assets/AUREX/Characters/AurexCharacterInteractionActionBridge.cs.meta"
   ],
   "root_integration_patches": [
     "Batch31_Builder_CharacterActions_Integration.patch",
@@ -170,7 +178,8 @@
     "Batch31_to_CharacterBatch32_Initialize.patch",
     "Batch31_Builder_WeaponHandling_Integration.patch",
     "Batch31_Builder_ContextInteraction_Integration.patch",
-    "Batch31_Builder_InteractionSensor_Integration.patch"
+    "Batch31_Builder_InteractionSensor_Integration.patch",
+    "Batch31_Builder_InteractionActionBridge_Integration.patch"
   ],
   "files": [
     "Unity_LTA/Batch43/README_AR.md",
@@ -195,7 +204,15 @@
     "Unity_LTA/Batch45/Tests/test_batch_45_interaction_sensing.py",
     "Unity_LTA/Batch45/Docs/TEST_REPORT_AR.md",
     "Unity_LTA/Batch45/RECOVERY_STATUS_AR.md",
-    "Unity_LTA/Batch45/RELEASE_SCOPE_AR.md"
+    "Unity_LTA/Batch45/RELEASE_SCOPE_AR.md",
+    "Unity_LTA/Batch46/README_AR.md",
+    "Unity_LTA/Batch46/Docs/INTEGRATION_NOTES_AR.md",
+    "Unity_LTA/Batch46/Docs/TEST_REPORT_AR.md",
+    "Unity_LTA/Batch46/RECOVERY_STATUS_AR.md",
+    "Unity_LTA/Batch46/Patches/Batch31_Builder_InteractionActionBridge_Integration.patch",
+    "Unity_LTA/Batch46/Tests/test_batch_46_interaction_action_bridge.py",
+    "Unity_LTA/Batch46/Assets/AUREX/Characters/AurexCharacterInteractionActionBridge.cs",
+    "Unity_LTA/Batch46/Assets/AUREX/Characters/AurexCharacterInteractionActionBridge.cs.meta"
   ],
   "github_repository": "aurexcompany756-ship-it/LTA",
   "github_branch": "unity-lta-batch44-context-interactions",
