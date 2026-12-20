@@ -1,0 +1,8 @@
+--- a/Unity_LTA/Batch31/Assets/AUREX/Characters/AurexCharacterDetailBuilder.cs
++++ b/Unity_LTA/Batch31/Assets/AUREX/Characters/AurexCharacterDetailBuilder.cs
+@@ -1,1 +1,5 @@
+             outcomeDriver.Initialize(actionBridge, motionRouter, conditionResponse);
++
++            AurexCharacterSocialAwarenessDriver socialAwareness = GetComponent<AurexCharacterSocialAwarenessDriver>();
++            if (socialAwareness == null) socialAwareness = gameObject.AddComponent<AurexCharacterSocialAwarenessDriver>();
++            socialAwareness.Initialize(motionRouter, conditionResponse, transform, Camera.main);
