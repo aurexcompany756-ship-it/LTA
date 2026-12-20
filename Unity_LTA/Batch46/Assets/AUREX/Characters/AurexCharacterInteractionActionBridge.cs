@@ -22,6 +22,7 @@ namespace AUREX.Engine
         [SerializeField] private bool autoAdvanceWhenEventsAreDisabled = true;
         [SerializeField, Min(0.01f)] private float fallbackActionCommitDelay = 0.28f;
         [SerializeField, Min(0.05f)] private float fallbackCompleteDelay = 1.15f;
+        [SerializeField, Min(0.5f)] private float reservationLeaseSeconds = 4f;
         [SerializeField] private AurexCharacterInteractionActionEvent onSequenceStarted = new AurexCharacterInteractionActionEvent();
         [SerializeField] private AurexCharacterInteractionActionEvent onActionCommitted = new AurexCharacterInteractionActionEvent();
         [SerializeField] private AurexCharacterInteractionActionEvent onSequenceCompleted = new AurexCharacterInteractionActionEvent();
@@ -54,6 +55,7 @@ namespace AUREX.Engine
             if (sequenceActive || target == null || !target.IsAvailable
                 || contextInteractions == null || !contextInteractions.IsBusy)
                 return false;
+            if (!target.TryReserve(transform, reservationLeaseSeconds)) return false;
             activeTarget = target;
             elapsed = 0f;
             actionCommitted = false;
@@ -140,7 +142,14 @@ namespace AUREX.Engine
 
         private void Update()
         {
-            if (!sequenceActive || useAnimationEvents || !autoAdvanceWhenEventsAreDisabled) return;
+            if (!sequenceActive) return;
+            if (activeTarget == null || !activeTarget.IsAvailable
+                || !activeTarget.RefreshReservation(transform, reservationLeaseSeconds))
+            {
+                CancelSequence();
+                return;
+            }
+            if (useAnimationEvents || !autoAdvanceWhenEventsAreDisabled) return;
             elapsed += Time.deltaTime;
             if (!actionCommitted && elapsed >= fallbackActionCommitDelay) CommitAction();
             if (sequenceActive && elapsed >= Mathf.Max(fallbackCompleteDelay, fallbackActionCommitDelay + 0.02f))
@@ -156,6 +165,7 @@ namespace AUREX.Engine
 
         private void ResetSequence()
         {
+            if (activeTarget != null) activeTarget.ReleaseReservation(transform);
             sequenceActive = false;
             actionCommitted = false;
             elapsed = 0f;
