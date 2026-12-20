@@ -193,6 +193,11 @@ namespace AUREX.Engine
             AurexCharacterWeaponHandlingDriver weaponHandling = GetComponent<AurexCharacterWeaponHandlingDriver>();
             if (weaponHandling == null) weaponHandling = gameObject.AddComponent<AurexCharacterWeaponHandlingDriver>();
             weaponHandling.Initialize(motionRouter, handPose, loadout, aimPosture);
+
+            // Batch 44: contextual world interactions with reach, hands, gaze and progress events.
+            AurexCharacterContextInteractionDriver contextInteractions = GetComponent<AurexCharacterContextInteractionDriver>();
+            if (contextInteractions == null) contextInteractions = gameObject.AddComponent<AurexCharacterContextInteractionDriver>();
+            contextInteractions.Initialize(motionRouter, interactionBridge, handPose);
         }
 
         public void SetWeaponGrip(bool equipped, bool aiming)
