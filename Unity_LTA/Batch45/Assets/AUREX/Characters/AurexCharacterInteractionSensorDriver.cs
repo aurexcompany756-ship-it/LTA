@@ -36,6 +36,7 @@ namespace AUREX.Engine
 
         private AurexCharacterContextInteractionDriver contextInteractions;
         private AurexCharacterMotionStateRouter router;
+        private AurexCharacterInteractionActionBridge actionBridge;
         private Transform characterRoot;
         private Camera viewCamera;
         private Collider[] overlapBuffer;
@@ -53,11 +54,13 @@ namespace AUREX.Engine
         public bool CanInteract => HasFocus && contextInteractions != null && !contextInteractions.IsBusy;
 
         public void Initialize(AurexCharacterContextInteractionDriver interactionDriver,
-            AurexCharacterMotionStateRouter motionRouter, Transform root, Camera cameraOverride = null)
+            AurexCharacterMotionStateRouter motionRouter, Transform root, Camera cameraOverride = null,
+            AurexCharacterInteractionActionBridge actionBridgeOverride = null)
         {
             contextInteractions = interactionDriver != null
                 ? interactionDriver : GetComponent<AurexCharacterContextInteractionDriver>();
             router = motionRouter != null ? motionRouter : GetComponent<AurexCharacterMotionStateRouter>();
+            actionBridge = actionBridgeOverride != null ? actionBridgeOverride : GetComponent<AurexCharacterInteractionActionBridge>();
             characterRoot = root != null ? root : transform;
             viewCamera = cameraOverride != null ? cameraOverride : ResolveCamera(characterRoot);
             overlapBuffer = new Collider[Mathf.Clamp(overlapCapacity, 8, 128)];
@@ -88,6 +91,11 @@ namespace AUREX.Engine
             bool started = contextInteractions.BeginInteraction(
                 selected.InteractionId, selected.InteractionTarget);
             if (!started) return false;
+            if (actionBridge != null && !actionBridge.BeginSequence(selected))
+            {
+                contextInteractions.CancelInteraction();
+                return false;
+            }
             selected.NotifyInteractionRequested();
             onInteractionStarted.Invoke(selected);
             return true;
