@@ -198,6 +198,11 @@ namespace AUREX.Engine
             AurexCharacterContextInteractionDriver contextInteractions = GetComponent<AurexCharacterContextInteractionDriver>();
             if (contextInteractions == null) contextInteractions = gameObject.AddComponent<AurexCharacterContextInteractionDriver>();
             contextInteractions.Initialize(motionRouter, interactionBridge, handPose);
+
+            // Batch 45: scan nearby world interactables and route prompts into contextual profiles.
+            AurexCharacterInteractionSensorDriver interactionSensor = GetComponent<AurexCharacterInteractionSensorDriver>();
+            if (interactionSensor == null) interactionSensor = gameObject.AddComponent<AurexCharacterInteractionSensorDriver>();
+            interactionSensor.Initialize(contextInteractions, motionRouter, transform, Camera.main);
         }
 
         public void SetWeaponGrip(bool equipped, bool aiming)
