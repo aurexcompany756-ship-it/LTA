@@ -198,6 +198,11 @@ namespace AUREX.Engine
             AurexCharacterContextInteractionDriver contextInteractions = GetComponent<AurexCharacterContextInteractionDriver>();
             if (contextInteractions == null) contextInteractions = gameObject.AddComponent<AurexCharacterContextInteractionDriver>();
             contextInteractions.Initialize(motionRouter, interactionBridge, handPose);
+
+            // Batch 45: NPC/world stimulus reactions and conversation turn-taking.
+            AurexCharacterSocialAwarenessDriver socialAwareness = GetComponent<AurexCharacterSocialAwarenessDriver>();
+            if (socialAwareness == null) socialAwareness = gameObject.AddComponent<AurexCharacterSocialAwarenessDriver>();
+            socialAwareness.Initialize(motionRouter);
         }
 
         public void SetWeaponGrip(bool equipped, bool aiming)
