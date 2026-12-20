@@ -1,0 +1,76 @@
+{
+  "project": "LTA — Legends Through Adventures",
+  "release": "Cumulative Character Source Overlay — Batch32R through Batch42",
+  "release_type": "source overlay only; not a complete Unity project and not an APK",
+  "unity_target": "6000.7.0f1",
+  "platform_priority": [
+    "Android",
+    "Windows"
+  ],
+  "repository": "aurexcompany756-ship-it/LTA",
+  "branch": "unity-lta-batch42-natural-locomotion",
+  "parent_branch": "unity-lta-batch41-injury-locomotion",
+  "archive": {
+    "filename": "LTA_Character_Batch32R_Batch42_Unified_Source_Overlay.zip",
+    "bytes": 131225,
+    "entries": 113,
+    "sha256": "a39a1c321e640ae63de64cd80b47c9dab9c2d34f1a664e1c23ad227f2f197e5d",
+    "checksum_sidecar": "Unity_LTA/Batch42/LTA_Character_Batch32R_Batch42_Unified_Source_Overlay.zip.sha256",
+    "zip_integrity": "PASS",
+    "binary_hosted_in_repository": false,
+    "reproducible_from_branch_sources": true,
+    "local_recovery_copy_byte_identical": true,
+    "local_paths": [
+      "/mnt/data/LTA_Character_Batch32R_Batch42_Unified_Source_Overlay.zip",
+      "/mnt/data/recovery/LTA_Character_Batch32R_Batch42_Unified_Source_Overlay.zip"
+    ]
+  },
+  "counts": {
+    "csharp": 26,
+    "unity_meta": 26,
+    "python_tests": 109,
+    "integration_patches": 11,
+    "zip_entries": 113
+  },
+  "batch42_components": [
+    "AurexCharacterLocomotionPolishDriver",
+    "AurexCharacterAimPostureDriver"
+  ],
+  "updated_integration_points": [
+    "AurexCharacterMotionStateRouter",
+    "AurexCharacterDetailBuilder.Initialize"
+  ],
+  "features": [
+    "character presence, social gestures and interaction reach",
+    "facial expressions, automatic blinking, eye tracking and micro-saccades",
+    "hair motion in wind, weather, swimming and hand grooming",
+    "appearance and body customization with JSON persistence",
+    "equipment sockets, Humanoid foot contact IK and six-slot persistent loadout",
+    "procedural finger poses and two-hand support grip",
+    "cloth secondary spring motion and wetness/dirt/snow surface response",
+    "condition-driven expression and posture",
+    "surface-aware footsteps and landing feedback",
+    "speech visemes with simple-rig lip movement fallback",
+    "procedural body balance against acceleration, braking, turning, slope and carried load",
+    "six-zone injury state with persistent recovery and zone-aware damage response",
+    "asymmetric injury limp and protective upper-body posture",
+    "Batch42 natural secondary motion for starts, braking, turns, stride rhythm and stop settling",
+    "Batch42 aim posture with breathing sway and dynamic stability affected by fatigue, stress and injury",
+    "Batch42 optional weapon pivot recoil with smooth recovery",
+    "unified motion state routing for movement, aiming, interaction, speech, injury and environmental states"
+  ],
+  "verification": {
+    "python_tests": "109 passed",
+    "csharp_structural_check": "26 source files passed brace and preprocessor checks",
+    "unity_meta": "26 unique GUIDs",
+    "integration_patches": "11/11 root patches passed git apply --numstat",
+    "zip_integrity": "PASS",
+    "sha256": "verified",
+    "recovery_copy": "byte-identical",
+    "unity_compile": "not run",
+    "play_mode": "not run",
+    "android_apk": "not built",
+    "device_test": "not run"
+  },
+  "recovery_warning": "This is a cumulative character source overlay. It does not reconstruct the missing complete Unity world project, production character model, final animation controller, audio assets, final materials, or Android APK."
+}
