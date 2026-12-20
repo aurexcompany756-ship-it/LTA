@@ -58,12 +58,11 @@ namespace AUREX.Engine
             if (animator != null && animator.avatar != null && animator.avatar.isValid && animator.avatar.isHuman)
             {
                 chestRoot = chestRoot != null ? chestRoot : animator.GetBoneTransform(HumanBodyBones.Chest);
-                supportShoulder = supportShoulder != null ? supportShoulder : animator.GetBoneTransform(HumanBodyBones.LeftShoulder);
             }
             Transform[] hierarchy = root.GetComponentsInChildren<Transform>(true);
             chestRoot = chestRoot != null ? chestRoot : FindNamed(hierarchy, "Rig_Chest", "Chest", "Rig_UpperBody", "UpperBody");
-            supportShoulder = supportShoulder != null ? supportShoulder : FindNamed(hierarchy, "Rig_Shoulder_L", "Shoulder_L");
-            layeredBones[0] = chestRoot != null ? chestRoot : upperBodyFallback;
+            supportShoulder = supportShoulder != null ? supportShoulder : FindNamed(hierarchy, "Rig_AimSupportShoulder_L", "AimSupportShoulder_L");
+            layeredBones[0] = chestRoot;
             layeredBones[1] = supportShoulder;
             for (int i = 0; i < hasLast.Length; i++) hasLast[i] = false;
             weaponLastOffset = Quaternion.identity;
