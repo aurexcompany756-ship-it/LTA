@@ -103,3 +103,11 @@ def test_all_twenty_six_character_meta_guids_are_unique():
         guids.append(match.group(1))
     assert len(metas) == 26
     assert len(set(guids)) == 26
+
+def test_batch42_layers_use_separate_optional_rig_targets_to_avoid_pose_conflicts():
+    locomotion = read("AurexCharacterLocomotionPolishDriver.cs")
+    aim = read("AurexCharacterAimPostureDriver.cs")
+    assert 'if (spineRoot == null) spineRoot = upperBodyFallback' not in locomotion
+    assert 'HumanBodyBones.LeftShoulder' not in aim
+    assert 'Rig_AimSupportShoulder_L' in aim
+    assert 'layeredBones[0] = chestRoot;' in aim
