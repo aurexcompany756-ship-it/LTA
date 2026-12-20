@@ -12,20 +12,20 @@ Extract its `AUREX_DRIVE_Unity_Project/` folder.
 
 ## Reassemble and apply the source overlay
 
-The compressed patch is split into seven Base64 text fragments because this GitHub connection's file-writing endpoint accepts UTF-8 text files only.
+The compressed patch is split into **19 Base64 text fragments** because the GitHub connection accepts UTF-8 text files only. Download `Batch_06_Source_Overlay.part00.b64` through `part18.b64` from this folder.
 
 **Windows PowerShell / Command Prompt**
-1. Download `Batch_06_Source_Overlay.part00.b64` through `part06.b64`.
-2. Run `copy /b Batch_06_Source_Overlay.part00.b64+Batch_06_Source_Overlay.part01.b64+Batch_06_Source_Overlay.part02.b64+Batch_06_Source_Overlay.part03.b64+Batch_06_Source_Overlay.part04.b64+Batch_06_Source_Overlay.part05.b64+Batch_06_Source_Overlay.part06.b64 Batch_06_Source_Overlay.xz.b64`.
+1. Put all 19 fragments in the same folder.
+2. Run `copy /b Batch_06_Source_Overlay.part00.b64+Batch_06_Source_Overlay.part01.b64+Batch_06_Source_Overlay.part02.b64+Batch_06_Source_Overlay.part03.b64+Batch_06_Source_Overlay.part04.b64+Batch_06_Source_Overlay.part05.b64+Batch_06_Source_Overlay.part06.b64+Batch_06_Source_Overlay.part07.b64+Batch_06_Source_Overlay.part08.b64+Batch_06_Source_Overlay.part09.b64+Batch_06_Source_Overlay.part10.b64+Batch_06_Source_Overlay.part11.b64+Batch_06_Source_Overlay.part12.b64+Batch_06_Source_Overlay.part13.b64+Batch_06_Source_Overlay.part14.b64+Batch_06_Source_Overlay.part15.b64+Batch_06_Source_Overlay.part16.b64+Batch_06_Source_Overlay.part17.b64+Batch_06_Source_Overlay.part18.b64 Batch_06_Source_Overlay.xz.b64`.
 3. Decode with `certutil -decode Batch_06_Source_Overlay.xz.b64 Batch_06_Source_Overlay.patch.xz`.
 4. Decompress the XZ file using 7-Zip to produce `Batch_06_Source_Overlay.patch`.
 
 **Linux / macOS / Termux**
-1. Download all seven `.b64` fragments into one folder.
+1. Download all 19 fragments into one folder.
 2. Run `cat Batch_06_Source_Overlay.part*.b64 | base64 -d > Batch_06_Source_Overlay.patch.xz`.
 3. Run `xz -d -k Batch_06_Source_Overlay.patch.xz`.
 
-Then, from inside the extracted `AUREX_DRIVE_Unity_Project` folder, run:
+Then, from inside the extracted `AUREX_DRIVE_Unity_Project` folder:
 
 ```bash
 git apply --check /path/to/Batch_06_Source_Overlay.patch
