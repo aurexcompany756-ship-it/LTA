@@ -202,7 +202,10 @@ namespace AUREX.Engine
             // Batch 45: scan nearby world interactables and route prompts into contextual profiles.
             AurexCharacterInteractionSensorDriver interactionSensor = GetComponent<AurexCharacterInteractionSensorDriver>();
             if (interactionSensor == null) interactionSensor = gameObject.AddComponent<AurexCharacterInteractionSensorDriver>();
-            interactionSensor.Initialize(contextInteractions, motionRouter, transform, Camera.main);
+            AurexCharacterInteractionActionBridge actionBridge = GetComponent<AurexCharacterInteractionActionBridge>();
+            if (actionBridge == null) actionBridge = gameObject.AddComponent<AurexCharacterInteractionActionBridge>();
+            actionBridge.Initialize(contextInteractions, motionRouter);
+            interactionSensor.Initialize(contextInteractions, motionRouter, transform, Camera.main, actionBridge);
         }
 
         public void SetWeaponGrip(bool equipped, bool aiming)
